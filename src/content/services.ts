@@ -1,14 +1,35 @@
 import type { EnquiryService } from "../lib/enquiry";
 import type { Locale, RouteId } from "./types";
 
-export type ServiceId = "performance" | "fix" | "maintenance" | "development" | "custom";
+export type ServiceId =
+  | "performance"
+  | "fix"
+  | "maintenance"
+  | "development"
+  | "businessSite"
+  | "redesign"
+  | "store"
+  | "custom";
 
 type Block = { title: string; text: string };
+
+export type CompareRow = { topic: string; code: string; builder: string };
+
+export type ServiceOffer = { routeId: RouteId; title: string; text: string };
 
 export type ServiceCopy = {
   eyebrow: string;
   h1: string;
   intro: string;
+  /** Replaces "Free health check" as the first step in the hero. */
+  firstStep?: string;
+  /** Linked offer cards: shown after the hero when offersFirst, else before the FAQ. */
+  offersTitle?: string;
+  offers?: ServiceOffer[];
+  offersFirst?: boolean;
+  compareTitle?: string;
+  compareHeads?: CompareRow;
+  compare?: CompareRow[];
   includesTitle: string;
   includes: Block[];
   deliverablesTitle?: string;
@@ -29,6 +50,76 @@ export type ServiceDefinition = {
   en: ServiceCopy;
   ro: ServiceCopy;
 };
+
+const compareCopy = {
+  en: {
+    title: "Why we write the site in code, not with a page builder",
+    heads: { topic: "", code: "Code written for the site", builder: "Page builder (Elementor and similar)" },
+    rows: [
+      {
+        topic: "Speed",
+        code: "Each page loads only what it uses.",
+        builder: "Loads styles and scripts for many elements the page never uses.",
+      },
+      {
+        topic: "Updates",
+        code: "Few plugins, so few conflicts when WordPress updates.",
+        builder: "The builder and its add-ons update separately and can break pages.",
+      },
+      {
+        topic: "Security",
+        code: "Less third-party code to keep an eye on.",
+        builder: "More plugins mean more places to check and patch.",
+      },
+      {
+        topic: "Editing",
+        code: "You edit text and images; the design stays protected.",
+        builder: "You can move anything, which also makes the layout easy to break.",
+      },
+      {
+        topic: "Cost over time",
+        code: "No yearly builder licence.",
+        builder: "Pro versions and add-ons usually need yearly licences.",
+      },
+    ],
+  },
+  ro: {
+    title: "De ce scriem site-ul în cod, nu cu un page builder",
+    heads: { topic: "", code: "Cod scris pentru site", builder: "Page builder (Elementor și altele)" },
+    rows: [
+      {
+        topic: "Viteză",
+        code: "Fiecare pagină încarcă doar ce folosește.",
+        builder: "Încarcă stiluri și scripturi pentru multe elemente pe care pagina nu le folosește.",
+      },
+      {
+        topic: "Actualizări",
+        code: "Puține module, deci puține conflicte la actualizarea WordPress.",
+        builder: "Builderul și extensiile lui se actualizează separat și pot strica pagini.",
+      },
+      {
+        topic: "Securitate",
+        code: "Mai puțin cod terț de urmărit.",
+        builder: "Mai multe module înseamnă mai multe locuri de verificat și de actualizat.",
+      },
+      {
+        topic: "Editare",
+        code: "Editezi texte și imagini; designul rămâne protejat.",
+        builder: "Poți muta orice, așa că e ușor să strici și aspectul.",
+      },
+      {
+        topic: "Costuri în timp",
+        code: "Fără licență anuală pentru builder.",
+        builder: "Versiunile Pro și extensiile cer de obicei licențe anuale.",
+      },
+    ],
+  },
+} as const;
+
+function compareFor(locale: Locale) {
+  const copy = compareCopy[locale];
+  return { compareTitle: copy.title, compareHeads: copy.heads, compare: [...copy.rows] };
+}
 
 export const serviceList: ServiceDefinition[] = [
   {
@@ -262,9 +353,29 @@ export const serviceList: ServiceDefinition[] = [
     enquiry: "development",
     en: {
       eyebrow: "Website development",
-      h1: "Websites built around your business needs.",
+      h1: "WordPress websites for businesses.",
       intro:
-        "Sienaworks can create or improve a business website with attention to usability, maintainability, responsive layouts, SEO foundations and performance.",
+        "Business websites, redesigns and WooCommerce stores, written in code with no page builder, so they stay fast and easy to maintain. You see a prototype before you pay anything.",
+      firstStep: "Prototype before the deposit",
+      offersFirst: true,
+      offersTitle: "Choose the project",
+      offers: [
+        {
+          routeId: "businessSite",
+          title: "Business website",
+          text: "A new site of up to 5 pages that explains what you do and brings in enquiries.",
+        },
+        {
+          routeId: "redesign",
+          title: "Website redesign",
+          text: "A new design and clean code for an existing site, keeping its content and Google rankings.",
+        },
+        {
+          routeId: "store",
+          title: "WooCommerce store",
+          text: "An online store with payments, shipping and the legal pages it needs.",
+        },
+      ],
       includesTitle: "Projects this can include",
       includes: [
         { title: "Business websites", text: "Sites that explain a service and generate enquiries." },
@@ -281,7 +392,7 @@ export const serviceList: ServiceDefinition[] = [
       process: [
         { title: "Discovery", text: "The business goal, the audience and the constraints." },
         { title: "Scope", text: "What will be built, and what is outside the project." },
-        { title: "Design direction", text: "A visual and structural direction before production." },
+        { title: "Prototype", text: "A prototype of the home page, before any payment." },
         { title: "Development", text: "The agreed pages and functionality." },
         { title: "Quality checks", text: "Review of the work against the scope." },
         { title: "Launch", text: "The release plan for the agreed site." },
@@ -295,9 +406,29 @@ export const serviceList: ServiceDefinition[] = [
     },
     ro: {
       eyebrow: "Dezvoltare web",
-      h1: "Site-uri construite în funcție de nevoile afacerii tale.",
+      h1: "Creare site-uri web pentru firme.",
       intro:
-        "Sienaworks poate crea sau îmbunătăți un site de afaceri, cu atenție la utilizare, întreținere, layout adaptat, baze SEO și performanță.",
+        "Site de prezentare, redesign sau magazin online, pe WordPress scris în cod, fără page builder, ca să rămână rapid și ușor de întreținut. Vezi un prototip înainte să plătești ceva.",
+      firstStep: "Prototip înainte de avans",
+      offersFirst: true,
+      offersTitle: "Alege proiectul",
+      offers: [
+        {
+          routeId: "businessSite",
+          title: "Creare site de prezentare",
+          text: "Un site nou, de până la 5 pagini, care explică ce faci și aduce cereri de ofertă.",
+        },
+        {
+          routeId: "redesign",
+          title: "Redesign site",
+          text: "Design nou și cod curat pentru un site existent, cu conținutul și pozițiile din Google păstrate.",
+        },
+        {
+          routeId: "store",
+          title: "Magazin online WooCommerce",
+          text: "Magazin cu plăți online, curierat, facturare și paginile legale obligatorii.",
+        },
+      ],
       includesTitle: "Ce poate include un proiect",
       includes: [
         { title: "Site-uri de prezentare", text: "Site-uri care explică un serviciu și aduc cereri de ofertă." },
@@ -314,7 +445,7 @@ export const serviceList: ServiceDefinition[] = [
       process: [
         { title: "Descoperire", text: "Obiectivul afacerii, publicul și constrângerile." },
         { title: "Domeniu", text: "Ce se construiește și ce rămâne în afara proiectului." },
-        { title: "Direcție vizuală", text: "O direcție de structură și aspect înainte de producție." },
+        { title: "Prototip", text: "Un prototip al primei pagini, înainte de orice plată." },
         { title: "Dezvoltare", text: "Paginile și funcțiile convenite." },
         { title: "Verificări de calitate", text: "Revizia lucrării față de domeniul stabilit." },
         { title: "Lansare", text: "Planul de publicare pentru site-ul convenit." },
@@ -325,6 +456,289 @@ export const serviceList: ServiceDefinition[] = [
         "Textele, fotografiile, găzduirea și suportul continuu se stabilesc separat, când ai nevoie de ele.",
       ],
       primaryCta: "Discută proiectul tău",
+    },
+  },
+  {
+    id: "businessSite",
+    routeId: "businessSite",
+    enquiry: "site",
+    en: {
+      eyebrow: "Business website",
+      h1: "A WordPress business website, from 790 EUR.",
+      intro:
+        "A fast site, written in code with no page builder, that explains clearly what you do and brings in enquiries. You see the prototype of the home page before you pay the deposit.",
+      firstStep: "Prototype before the deposit",
+      includesTitle: "What a business website includes",
+      includes: [
+        { title: "Up to 5 pages", text: "Usually Home, Services, About, Projects or Portfolio, and Contact." },
+        { title: "A design made for your business", text: "Not a bought template. We start from the prototype you approved." },
+        { title: "WordPress written in code", text: "A theme of its own, with no Elementor or other page builder. Fewer plugins, fewer updates that can break something." },
+        { title: "Built for phones first", text: "Pages are designed for the small screen first, where most visitors arrive." },
+        { title: "Speed", text: "We aim for 90+ in PageSpeed on mobile and show you the measurement at launch." },
+        { title: "Technical SEO basics", text: "Titles, descriptions, clean addresses, a sitemap, structured data and Search Console set up." },
+        { title: "Contact form and analytics", text: "A form with spam protection, and Google Analytics 4 behind a cookie banner." },
+        { title: "Privacy and cookie pages", text: "The pages and the consent banner a business site needs. The legal text comes from you." },
+        { title: "Handover", text: "We show you how to edit text and images, and you get the admin account." },
+      ],
+      processTitle: "How it works: the prototype comes before payment",
+      process: [
+        { title: "You write to us", text: "What the business does, which pages you need, a rough budget and a few sites you like." },
+        { title: "Prototype", text: "Within 1–2 working days you get a prototype of the home page. You pay nothing up to here." },
+        { title: "Deposit", text: "If you like the direction, we confirm the scope and price in writing and you pay 50%." },
+        { title: "Build", text: "We build the other pages. Usually 1–2 weeks, depending on the text and feedback." },
+        { title: "Checks", text: "Phone and desktop, speed, forms and SEO basics. You review and ask for corrections." },
+        { title: "Launch", text: "You pay the other 50%, we publish the site and hand over access." },
+      ],
+      limitsTitle: "What changes the price",
+      limits: [
+        "Pages beyond the 5 included.",
+        "Text written by us, photography or illustrations.",
+        "Extra languages.",
+        "Integrations: online booking, CRM, newsletter or other services.",
+        "Hosting and the domain are paid separately, in your name.",
+      ],
+      ...compareFor("en"),
+      offersTitle: "Related services",
+      offers: [
+        { routeId: "redesign", title: "Website redesign", text: "Already have a site? We rebuild it and keep its content and rankings." },
+        { routeId: "store", title: "WooCommerce store", text: "Selling online? A store with payments, shipping and legal pages." },
+        { routeId: "maintenance", title: "WordPress care", text: "Updates, backups and monitoring after launch, every month." },
+      ],
+      primaryCta: "Ask for a prototype",
+    },
+    ro: {
+      eyebrow: "Site de prezentare",
+      h1: "Site de prezentare pe WordPress, de la 3.900 lei.",
+      intro:
+        "Un site rapid, scris în cod, fără page builder, care explică clar ce faci și aduce cereri de ofertă. Vezi prototipul primei pagini înainte să plătești avansul.",
+      firstStep: "Prototip înainte de avans",
+      includesTitle: "Ce include un site de prezentare",
+      includes: [
+        { title: "Până la 5 pagini", text: "De obicei: Acasă, Servicii, Despre, Proiecte sau Portofoliu și Contact." },
+        { title: "Design făcut pentru afacerea ta", text: "Nu un șablon cumpărat. Pornim de la prototipul aprobat de tine." },
+        { title: "WordPress scris în cod", text: "Temă proprie, fără Elementor sau alt page builder. Mai puține module, mai puține actualizări care pot strica ceva." },
+        { title: "Gândit întâi pentru telefon", text: "Paginile sunt făcute întâi pentru ecranul mic, de unde vin cei mai mulți vizitatori." },
+        { title: "Viteză", text: "Țintim peste 90 în PageSpeed pe mobil și îți arătăm măsurătoarea la lansare." },
+        { title: "SEO tehnic de bază", text: "Titluri, descrieri, adrese curate, hartă a site-ului, date structurate și Search Console configurat." },
+        { title: "Formular de contact și analitică", text: "Formular cu protecție anti-spam și Google Analytics 4, cu banner de cookie-uri." },
+        { title: "Pagini de confidențialitate și cookie-uri", text: "Paginile și bannerul de acord de care are nevoie un site de firmă. Textul juridic îl furnizezi tu." },
+        { title: "Predare", text: "Îți arătăm cum modifici textele și imaginile și primești contul de administrator." },
+      ],
+      processTitle: "Cum lucrăm: prototipul vine înainte de plată",
+      process: [
+        { title: "Ne scrii", text: "Ce face afacerea, ce pagini vrei, un buget orientativ și câteva site-uri care îți plac." },
+        { title: "Prototip", text: "În 1–2 zile lucrătoare primești prototipul primei pagini. Până aici nu plătești nimic." },
+        { title: "Avans", text: "Dacă îți place direcția, confirmăm în scris ce intră și prețul, iar tu plătești 50%." },
+        { title: "Construcție", text: "Facem restul paginilor. De obicei 1–2 săptămâni, în funcție de texte și feedback." },
+        { title: "Verificări", text: "Telefon și calculator, viteză, formulare și SEO de bază. Tu verifici și ceri corecturi." },
+        { title: "Lansare", text: "Plătești restul de 50%, publicăm site-ul și îți predăm accesul." },
+      ],
+      limitsTitle: "Ce influențează prețul",
+      limits: [
+        "Pagini în plus față de cele 5 incluse.",
+        "Texte scrise de noi, fotografii sau ilustrații.",
+        "Limbi în plus.",
+        "Integrări: programări online, CRM, newsletter sau alte servicii.",
+        "Găzduirea și domeniul se plătesc separat, pe numele tău.",
+      ],
+      ...compareFor("ro"),
+      offersTitle: "Servicii înrudite",
+      offers: [
+        { routeId: "redesign", title: "Redesign site", text: "Ai deja un site? Îl refacem și păstrăm conținutul și pozițiile din Google." },
+        { routeId: "store", title: "Magazin online WooCommerce", text: "Vinzi online? Magazin cu plăți, curierat și pagini legale." },
+        { routeId: "maintenance", title: "Mentenanță WordPress", text: "Actualizări, copii de siguranță și monitorizare după lansare, lunar." },
+      ],
+      primaryCta: "Cere un prototip",
+    },
+  },
+  {
+    id: "redesign",
+    routeId: "redesign",
+    enquiry: "redesign",
+    en: {
+      eyebrow: "Website redesign",
+      h1: "A redesign for the website that no longer brings in clients.",
+      intro:
+        "Does the site look dated, load slowly or feel hard to change? We rebuild it in code, with no page builder, and keep its content and Google rankings. You see a prototype of the new home page before the deposit.",
+      firstStep: "Free check or a prototype",
+      includesTitle: "What a redesign includes",
+      includes: [
+        { title: "A look at the current site", text: "What works, what doesn't, and which pages bring visits (from Analytics and Search Console, if you have them)." },
+        { title: "A new design", text: "Built from the prototype you approve, with your logo and colours." },
+        { title: "Rebuilt in code", text: "A theme of its own, with no page builder. Plugins that are no longer needed come out." },
+        { title: "Content moved across", text: "Text, images and posts move to the new design. Up to 5 pages are included." },
+        { title: "Addresses and redirects", text: "Pages keep their URLs where possible; changed ones redirect (301) to the new page." },
+        { title: "SEO carried over", text: "Titles, descriptions, structured data and the sitemap, then a Search Console check after launch." },
+        { title: "Speed before and after", text: "We measure the old site and the new one, so you see the difference." },
+        { title: "Work on a copy", text: "The live site stays unchanged until you approve the new version." },
+        { title: "Handover", text: "We show you how to edit the site, and you keep the admin account." },
+      ],
+      processTitle: "How a redesign works",
+      process: [
+        { title: "Start", text: "Send the address. A free health check shows what the redesign should fix first." },
+        { title: "Prototype", text: "Within 1–2 working days you get a prototype of the new home page. You pay nothing up to here." },
+        { title: "Deposit", text: "If you like it, we confirm the scope and price in writing and you pay 50%." },
+        { title: "Build on a copy", text: "We rebuild the pages on a separate copy, with the content and redirects in place." },
+        { title: "Checks", text: "Redirects, forms, speed and phone layout. You review and ask for corrections." },
+        { title: "Launch", text: "You pay the other 50%, we switch the site over and check Search Console in the days after." },
+      ],
+      limitsTitle: "What changes the price",
+      limits: [
+        "Pages beyond the 5 included.",
+        "A store, or features the current site doesn't have.",
+        "Rewriting the text, or new photography.",
+        "Extra languages.",
+        "Moving to a new host or domain.",
+      ],
+      ...compareFor("en"),
+      offersTitle: "Related services",
+      offers: [
+        { routeId: "businessSite", title: "Business website", text: "Starting from scratch? A new site of up to 5 pages." },
+        { routeId: "store", title: "WooCommerce store", text: "Want to sell online? A store with payments and shipping." },
+        { routeId: "maintenance", title: "WordPress care", text: "Keep the new site updated, backed up and monitored." },
+      ],
+      primaryCta: "Discuss a redesign",
+      secondaryCta: "Start with a Free Website Health Check",
+      secondaryRoute: "healthCheck",
+    },
+    ro: {
+      eyebrow: "Redesign site",
+      h1: "Redesign pentru site-ul care nu mai aduce clienți.",
+      intro:
+        "Site-ul arată vechi, se încarcă greu sau e greu de modificat? Îl refacem în cod, fără page builder, și păstrăm conținutul și pozițiile din Google. Vezi un prototip al noii prime pagini înainte de avans.",
+      firstStep: "Verificare gratuită sau prototip",
+      includesTitle: "Ce include un redesign",
+      includes: [
+        { title: "Analiza site-ului actual", text: "Ce funcționează, ce nu și ce pagini aduc vizite (din Analytics și Search Console, dacă le ai)." },
+        { title: "Design nou", text: "Pornind de la prototipul aprobat de tine, cu logo-ul și culorile tale." },
+        { title: "Refăcut în cod", text: "Temă proprie, fără page builder. Scoatem modulele care nu mai sunt necesare." },
+        { title: "Conținutul mutat", text: "Textele, imaginile și articolele trec în noul design. Sunt incluse până la 5 pagini." },
+        { title: "Adrese și redirecționări", text: "Paginile își păstrează adresele unde se poate; cele schimbate redirecționează (301) spre pagina nouă." },
+        { title: "SEO păstrat", text: "Titluri, descrieri, date structurate și harta site-ului, apoi o verificare în Search Console după lansare." },
+        { title: "Viteză înainte și după", text: "Măsurăm site-ul vechi și pe cel nou, ca să vezi diferența." },
+        { title: "Lucru pe o copie", text: "Site-ul live rămâne neschimbat până aprobi noua versiune." },
+        { title: "Predare", text: "Îți arătăm cum modifici site-ul și păstrezi contul de administrator." },
+      ],
+      processTitle: "Cum decurge un redesign",
+      process: [
+        { title: "Început", text: "Trimiți adresa. Verificarea gratuită arată ce ar trebui să rezolve întâi redesignul." },
+        { title: "Prototip", text: "În 1–2 zile lucrătoare primești prototipul noii prime pagini. Până aici nu plătești nimic." },
+        { title: "Avans", text: "Dacă îți place, confirmăm în scris ce intră și prețul, iar tu plătești 50%." },
+        { title: "Construcție pe copie", text: "Refacem paginile pe o copie separată, cu conținutul și redirecționările pregătite." },
+        { title: "Verificări", text: "Redirecționări, formulare, viteză și afișare pe telefon. Tu verifici și ceri corecturi." },
+        { title: "Lansare", text: "Plătești restul de 50%, trecem site-ul pe noua versiune și verificăm Search Console în zilele următoare." },
+      ],
+      limitsTitle: "Ce influențează prețul",
+      limits: [
+        "Pagini în plus față de cele 5 incluse.",
+        "Un magazin sau funcții pe care site-ul actual nu le are.",
+        "Rescrierea textelor sau fotografii noi.",
+        "Limbi în plus.",
+        "Mutarea pe altă găzduire sau alt domeniu.",
+      ],
+      ...compareFor("ro"),
+      offersTitle: "Servicii înrudite",
+      offers: [
+        { routeId: "businessSite", title: "Creare site de prezentare", text: "Pornești de la zero? Un site nou, de până la 5 pagini." },
+        { routeId: "store", title: "Magazin online WooCommerce", text: "Vrei să vinzi online? Magazin cu plăți și curierat." },
+        { routeId: "maintenance", title: "Mentenanță WordPress", text: "Site-ul nou rămâne actualizat, cu copii de siguranță și monitorizat." },
+      ],
+      primaryCta: "Discută un redesign",
+      secondaryCta: "Începe cu o verificare gratuită",
+      secondaryRoute: "healthCheck",
+    },
+  },
+  {
+    id: "store",
+    routeId: "store",
+    enquiry: "store",
+    en: {
+      eyebrow: "WooCommerce store",
+      h1: "A WooCommerce online store, from 1,790 EUR.",
+      intro:
+        "A fast store, written in code with no page builder, with online payments, shipping and the legal pages a shop needs. You see the prototype before you pay the deposit.",
+      firstStep: "Prototype before the deposit",
+      includesTitle: "What a WooCommerce store includes",
+      includes: [
+        { title: "Catalogue", text: "Categories, filters, product variations (size, colour) and search." },
+        { title: "A simple checkout", text: "Cart and checkout designed to be easy on a phone." },
+        { title: "Payments", text: "Card payments through a processor such as Stripe, plus bank transfer or cash on delivery where you offer them." },
+        { title: "Shipping", text: "Your couriers, shipping rules and free delivery above a threshold." },
+        { title: "Invoicing", text: "A link to your invoicing software, where it has a WooCommerce integration." },
+        { title: "Legal pages", text: "Terms, privacy, cookies, delivery and returns, and the consumer-protection links your market requires." },
+        { title: "Order emails", text: "Order and shipping emails with your business details." },
+        { title: "Speed and SEO", text: "Fast product pages and product structured data, so search engines can read prices and stock." },
+        { title: "Analytics", text: "Google Analytics 4 with shop events (view, cart, purchase), behind the cookie banner." },
+      ],
+      processTitle: "How a store is built",
+      process: [
+        { title: "You write to us", text: "What you sell, roughly how many products, how you take payment and ship, and a rough budget." },
+        { title: "Prototype", text: "Within 1–2 working days you get a prototype of the home page or a product page. You pay nothing up to here." },
+        { title: "Deposit", text: "If you like it, we confirm the scope and price in writing and you pay 50%." },
+        { title: "Build", text: "Catalogue, checkout, payments, shipping and invoicing. Usually 2–3 weeks." },
+        { title: "Test orders", text: "We place test orders through each payment and shipping option. You review and ask for corrections." },
+        { title: "Launch", text: "You pay the other 50%, we publish the store and show you how to manage orders and products." },
+      ],
+      limitsTitle: "What changes the price",
+      limits: [
+        "How many products we import, and from where.",
+        "Extra integrations: ERP, stock sync, marketplaces.",
+        "Extra languages or currencies.",
+        "Product text and photography.",
+        "Hosting and the domain are paid separately, in your name.",
+      ],
+      ...compareFor("en"),
+      offersTitle: "Related services",
+      offers: [
+        { routeId: "businessSite", title: "Business website", text: "No shop needed? A business site of up to 5 pages." },
+        { routeId: "redesign", title: "Website redesign", text: "Already have a store? We rebuild it and keep its rankings." },
+        { routeId: "maintenance", title: "WordPress care", text: "Updates, backups and monitoring for the store, every month." },
+      ],
+      primaryCta: "Discuss a store",
+    },
+    ro: {
+      eyebrow: "Magazin online",
+      h1: "Magazin online WooCommerce, de la 8.900 lei.",
+      intro:
+        "Un magazin rapid, scris în cod, fără page builder, cu plăți online, curierat, facturare și paginile legale obligatorii. Vezi prototipul înainte să plătești avansul.",
+      firstStep: "Prototip înainte de avans",
+      includesTitle: "Ce include un magazin online",
+      includes: [
+        { title: "Catalog", text: "Categorii, filtre, variante de produs (mărime, culoare) și căutare." },
+        { title: "Comandă simplă", text: "Coș și finalizarea comenzii gândite să fie ușoare pe telefon." },
+        { title: "Plăți", text: "Card prin procesatori precum Netopia, EuPlătesc sau Stripe, plus transfer bancar și ramburs." },
+        { title: "Livrare", text: "Curierii tăi (de exemplu FAN Courier, Sameday, Cargus), reguli de cost și livrare gratuită peste un prag." },
+        { title: "Facturare", text: "Legătură cu programul de facturare, de exemplu SmartBill sau Oblio, dacă are modul pentru WooCommerce." },
+        { title: "Pagini legale", text: "Termeni, confidențialitate, cookie-uri, livrare și retur, plus linkurile ANPC și SAL/SOL." },
+        { title: "E-mailuri de comandă", text: "Confirmări de comandă și de livrare în română, cu datele firmei." },
+        { title: "Viteză și SEO", text: "Pagini de produs rapide și date structurate, ca motoarele de căutare să citească prețul și stocul." },
+        { title: "Analitică", text: "Google Analytics 4 cu evenimente de magazin (vizualizare, coș, comandă), cu banner de cookie-uri." },
+      ],
+      processTitle: "Cum construim un magazin",
+      process: [
+        { title: "Ne scrii", text: "Ce vinzi, cam câte produse, cum încasezi și cum livrezi, plus un buget orientativ." },
+        { title: "Prototip", text: "În 1–2 zile lucrătoare primești prototipul primei pagini sau al unei pagini de produs. Până aici nu plătești nimic." },
+        { title: "Avans", text: "Dacă îți place, confirmăm în scris ce intră și prețul, iar tu plătești 50%." },
+        { title: "Construcție", text: "Catalog, comandă, plăți, curierat și facturare. De obicei 2–3 săptămâni." },
+        { title: "Comenzi de test", text: "Plasăm comenzi de test prin fiecare metodă de plată și livrare. Tu verifici și ceri corecturi." },
+        { title: "Lansare", text: "Plătești restul de 50%, publicăm magazinul și îți arătăm cum gestionezi comenzile și produsele." },
+      ],
+      limitsTitle: "Ce influențează prețul",
+      limits: [
+        "Câte produse importăm și de unde.",
+        "Integrări în plus: ERP, sincronizare de stoc, marketplace-uri.",
+        "Limbi sau monede în plus.",
+        "Texte și fotografii de produs.",
+        "Găzduirea și domeniul se plătesc separat, pe numele tău.",
+      ],
+      ...compareFor("ro"),
+      offersTitle: "Servicii înrudite",
+      offers: [
+        { routeId: "businessSite", title: "Creare site de prezentare", text: "Nu ai nevoie de magazin? Un site de până la 5 pagini." },
+        { routeId: "redesign", title: "Redesign site", text: "Ai deja un magazin? Îl refacem și păstrăm pozițiile din Google." },
+        { routeId: "maintenance", title: "Mentenanță WordPress", text: "Actualizări, copii de siguranță și monitorizare pentru magazin, lunar." },
+      ],
+      primaryCta: "Discută un magazin",
     },
   },
   {

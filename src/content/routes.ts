@@ -18,6 +18,18 @@ export const routes: Record<RouteId, Record<Locale, string>> = {
     en: "/services/website-development",
     ro: "/ro/servicii/dezvoltare-web",
   },
+  businessSite: {
+    en: "/services/business-website",
+    ro: "/ro/servicii/creare-site-prezentare",
+  },
+  redesign: {
+    en: "/services/website-redesign",
+    ro: "/ro/servicii/redesign-site",
+  },
+  store: {
+    en: "/services/woocommerce-store",
+    ro: "/ro/servicii/magazin-online-woocommerce",
+  },
   custom: {
     en: "/services/custom-development",
     ro: "/ro/servicii/dezvoltare-personalizata",

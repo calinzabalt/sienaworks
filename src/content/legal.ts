@@ -250,7 +250,7 @@ function terms(locale: Locale): LegalSection[] {
       {
         title: "Prețuri",
         paragraphs: [
-          "Sumele în lei de pe pagina de prețuri sunt puncte de pornire. Unde scrie „Confirmat la cerere”, confirmăm prețul când ne scrii. Prețul final depinde de site și de cât de mare este lucrarea și se stabilește în scris înainte de lucrare.",
+          "Sumele de pe paginile de prețuri (în lei pe pagina în română, în euro pe cea în engleză) sunt puncte de pornire. Prețul final depinde de site și de cât de mare este lucrarea și se stabilește în scris înainte de lucrare.",
           "Factura este emisă de Cozma Viorel-Călin PFA. Operatorul nu este plătitor de TVA.",
           "Plata se face cum s-a stabilit în scris: înainte de lucrare sau pe etape.",
         ],
@@ -314,7 +314,7 @@ function terms(locale: Locale): LegalSection[] {
     {
       title: "Prices",
       paragraphs: [
-        "The leu amounts on the Romanian pricing page are starting points. Where a price says “Confirmed on request”, we confirm it when you ask. The final price depends on the website and the size of the work, and is agreed in writing before the work begins.",
+        "The amounts on the pricing pages (in lei on the Romanian page, in euro on the English page) are starting points. The final price depends on the website and the size of the work, and is agreed in writing before the work begins.",
         "The invoice is issued by Cozma Viorel-Călin PFA. The operator is not registered for VAT.",
         "Payment is made as agreed in writing: before the work, or in stages.",
       ],

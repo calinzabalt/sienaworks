@@ -15,7 +15,7 @@ import { faqJsonLd } from "@/lib/schema";
 import { keepHyphens } from "@/lib/text";
 
 const labels = {
-  en: { plans: "Plans", note: "confirmed on request", plan: "Plan", complexKicker: "Something bigger" },
+  en: { plans: "Plans", note: "starting prices, in EUR", plan: "Plan", complexKicker: "Something bigger" },
   ro: { plans: "Planuri", note: "prețuri de pornire, în lei", plan: "Plan", complexKicker: "Ceva mai complex" },
 } as const;
 

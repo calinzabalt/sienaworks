@@ -17,6 +17,10 @@ export type PricingPlan = {
   ro: { name: string; purpose: string; cta: string };
 };
 
+/**
+ * Starting prices. Romanian pages show RON, English pages show EUR.
+ * EUR amounts are the RON price at about 5 RON per EUR, rounded.
+ */
 export const pricingPlans: PricingPlan[] = [
   {
     id: "health",
@@ -35,9 +39,60 @@ export const pricingPlans: PricingPlan[] = [
     },
   },
   {
+    id: "site",
+    ron: { kind: "from", amount: 3900 },
+    eur: { kind: "from", amount: 790 },
+    enquiry: "site",
+    details: "businessSite",
+    en: {
+      name: "Business Website",
+      purpose: "A WordPress site written in code, with no page builder. You see a prototype before you pay.",
+      cta: "Ask for a prototype",
+    },
+    ro: {
+      name: "Site de prezentare",
+      purpose: "Site WordPress scris în cod, fără page builder. Vezi prototipul înainte să plătești.",
+      cta: "Cere un prototip",
+    },
+  },
+  {
+    id: "redesign",
+    ron: { kind: "from", amount: 4900 },
+    eur: { kind: "from", amount: 990 },
+    enquiry: "redesign",
+    details: "redesign",
+    en: {
+      name: "Website Redesign",
+      purpose: "A new design and a faster build for an existing site, keeping its content and Google rankings.",
+      cta: "Discuss a redesign",
+    },
+    ro: {
+      name: "Redesign site",
+      purpose: "Design nou și cod rapid pentru un site existent, păstrând conținutul și pozițiile din Google.",
+      cta: "Discută un redesign",
+    },
+  },
+  {
+    id: "store",
+    ron: { kind: "from", amount: 8900 },
+    eur: { kind: "from", amount: 1790 },
+    enquiry: "store",
+    details: "store",
+    en: {
+      name: "WooCommerce Store",
+      purpose: "An online store with payments, shipping and the required legal pages, ready to sell.",
+      cta: "Discuss a store",
+    },
+    ro: {
+      name: "Magazin online WooCommerce",
+      purpose: "Magazin online cu plăți, livrare și paginile legale obligatorii, gata de vânzare.",
+      cta: "Discută un magazin",
+    },
+  },
+  {
     id: "audit",
     ron: { kind: "from", amount: 450 },
-    eur: { kind: "from", amount: null },
+    eur: { kind: "from", amount: 90 },
     enquiry: "audit",
     en: {
       name: "Technical Website Audit",
@@ -53,7 +108,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "performance",
     ron: { kind: "from", amount: 900 },
-    eur: { kind: "from", amount: null },
+    eur: { kind: "from", amount: 180 },
     enquiry: "performance",
     details: "performance",
     en: {
@@ -70,7 +125,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "fix",
     ron: { kind: "from", amount: 350 },
-    eur: { kind: "from", amount: null },
+    eur: { kind: "from", amount: 70 },
     enquiry: "fix",
     details: "fix",
     en: {
@@ -87,7 +142,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "care",
     ron: { kind: "from", amount: 299, period: "month" },
-    eur: { kind: "from", amount: null, period: "month" },
+    eur: { kind: "from", amount: 60, period: "month" },
     enquiry: "maintenance",
     details: "maintenance",
     en: {
@@ -104,7 +159,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "woo",
     ron: { kind: "from", amount: 599, period: "month" },
-    eur: { kind: "from", amount: null, period: "month" },
+    eur: { kind: "from", amount: 120, period: "month" },
     enquiry: "woocommerce",
     en: {
       name: "WooCommerce Reliability",
@@ -136,6 +191,13 @@ export const pricingPlans: PricingPlan[] = [
   },
 ];
 
+/** 3900 → "3.900" in Romanian, "3,900" in English. */
+export function formatAmount(amount: number, locale: Locale) {
+  return new Intl.NumberFormat(locale === "ro" ? "ro-RO" : "en-GB", {
+    useGrouping: true,
+  }).format(amount);
+}
+
 export function formatPrice(money: Money, locale: Locale, currency: "RON" | "EUR") {
   if (money.kind === "free") return locale === "ro" ? "Gratuit" : "Free";
   if (money.kind === "quote") {
@@ -151,7 +213,7 @@ export function formatPrice(money: Money, locale: Locale, currency: "RON" | "EUR
   const period =
     money.period === "month" ? (locale === "ro" ? " / lună" : " / month") : "";
   const prefix = locale === "ro" ? "De la" : "Starting at";
-  return `${prefix} ${money.amount} ${currency}${period}`;
+  return `${prefix} ${formatAmount(money.amount, locale)} ${currency}${period}`;
 }
 
 const planForRoute: Partial<Record<RouteId, string>> = {
@@ -159,12 +221,21 @@ const planForRoute: Partial<Record<RouteId, string>> = {
   performance: "performance",
   fix: "fix",
   maintenance: "care",
+  development: "site",
+  businessSite: "site",
+  redesign: "redesign",
+  store: "store",
   custom: "custom",
 };
 
+/** The pricing plan behind a service page, if it has one. */
+export function planFor(routeId: RouteId) {
+  return pricingPlans.find((item) => item.id === planForRoute[routeId]);
+}
+
 /** Short price for a service card: "de la 900 RON", "Free", "Individual quote", "On request". */
 export function shortPrice(routeId: RouteId, locale: Locale) {
-  const plan = pricingPlans.find((item) => item.id === planForRoute[routeId]);
+  const plan = planFor(routeId);
   if (!plan) return locale === "ro" ? "ofertă individuală" : "individual quote";
   const money = locale === "ro" ? plan.ron : plan.eur;
   if (money.kind === "free") return locale === "ro" ? "gratuit" : "free";
@@ -172,5 +243,6 @@ export function shortPrice(routeId: RouteId, locale: Locale) {
   if (money.amount == null) return locale === "ro" ? "la cerere" : "on request";
   const period = money.period === "month" ? (locale === "ro" ? " / lună" : " / month") : "";
   const currency = locale === "ro" ? "RON" : "EUR";
-  return locale === "ro" ? `de la ${money.amount} ${currency}${period}` : `from ${money.amount} ${currency}${period}`;
+  const amount = formatAmount(money.amount, locale);
+  return locale === "ro" ? `de la ${amount} ${currency}${period}` : `from ${amount} ${currency}${period}`;
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -9,17 +10,96 @@ import { SecHead, Section } from "@/components/ui/Section";
 import { chrome } from "@/content/chrome";
 import { faqFor } from "@/content/faq";
 import { metaFor } from "@/content/meta";
-import { shortPrice } from "@/content/pricing";
+import { planFor, shortPrice } from "@/content/pricing";
 import { pathFor } from "@/content/routes";
-import { serviceCopy, type ServiceId } from "@/content/services";
+import { serviceCopy, type CompareRow, type ServiceId, type ServiceOffer } from "@/content/services";
 import type { Locale } from "@/content/types";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { keepHyphens } from "@/lib/text";
 
 const labels = {
-  en: { includes: "Scope", deliverables: "Deliverables", process: "Process", limits: "Good to know", price: "Price", first: "First step", firstValue: "Free health check", reply: "Reply", replyValue: "In writing, 24–48 working hours", items: "items", steps: "steps" },
-  ro: { includes: "Ce include", deliverables: "Ce primești", process: "Proces", limits: "Bine de știut", price: "Preț", first: "Primul pas", firstValue: "Verificare gratuită", reply: "Răspuns", replyValue: "Scris, în 24–48 de ore lucrătoare", items: "puncte", steps: "pași" },
+  en: { includes: "Scope", deliverables: "Deliverables", process: "Process", limits: "Good to know", price: "Price", first: "First step", firstValue: "Free health check", reply: "Reply", replyValue: "In writing, 24–48 working hours", items: "items", steps: "steps", offers: "Projects", related: "Related", compare: "Code vs builder", options: "options" },
+  ro: { includes: "Ce include", deliverables: "Ce primești", process: "Proces", limits: "Bine de știut", price: "Preț", first: "Primul pas", firstValue: "Verificare gratuită", reply: "Răspuns", replyValue: "Scris, în 24–48 de ore lucrătoare", items: "puncte", steps: "pași", offers: "Proiecte", related: "Înrudite", compare: "Cod vs builder", options: "opțiuni" },
 } as const;
+
+function OfferCards({ offers, locale, label }: { offers: ServiceOffer[]; locale: Locale; label: string }) {
+  return (
+    <div className="mt-12 grid gap-4 md:grid-cols-3">
+      {offers.map((offer, i) => (
+        <Link key={offer.routeId} href={pathFor(offer.routeId, locale)} className="svc">
+          <span className="mono text-[11px] tracking-[0.14em] text-soft">
+            {`${label.toUpperCase()} · ${String(i + 1).padStart(2, "0")}`}
+          </span>
+          <h3>{keepHyphens(offer.title)}</h3>
+          <p>{offer.text}</p>
+          <div className="svc-bot">
+            <span className="mono text-[13px] text-ink">{shortPrice(offer.routeId, locale)}</span>
+            <span className="svc-arrow" aria-hidden="true">
+              →
+            </span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function CompareTable({ heads, rows }: { heads: CompareRow; rows: CompareRow[] }) {
+  return (
+    <>
+      {/* Phones: one card per topic, both answers stacked. */}
+      <div className="mt-10 grid gap-3 md:hidden">
+        {rows.map((row) => (
+          <div key={row.topic} className="rounded-[1.25rem] border border-line bg-surface p-5">
+            <h3 className="m-0 text-[1.05rem] font-semibold">{row.topic}</h3>
+            <p className="m-0 mt-3 text-[0.95rem] text-ink-soft">
+              <span className="mono block text-[11px] tracking-[0.1em] text-accent-hover">{heads.code}</span>
+              {row.code}
+            </p>
+            <p className="m-0 mt-3 text-[0.95rem] text-muted">
+              <span className="mono block text-[11px] tracking-[0.1em] text-soft">{heads.builder}</span>
+              {row.builder}
+            </p>
+          </div>
+        ))}
+      </div>
+      <CompareGrid heads={heads} rows={rows} />
+    </>
+  );
+}
+
+function CompareGrid({ heads, rows }: { heads: CompareRow; rows: CompareRow[] }) {
+  return (
+    <div className="mt-12 hidden overflow-hidden rounded-[1.25rem] border border-line bg-surface md:block">
+      <table className="w-full border-collapse text-left text-[0.95rem]">
+        <thead>
+          <tr className="border-b border-line">
+            <th scope="col" className="w-[22%] p-5">
+              <span className="sr-only">{heads.topic}</span>
+            </th>
+            <th scope="col" className="p-5 font-semibold text-accent-hover">
+              {heads.code}
+            </th>
+            <th scope="col" className="p-5 font-semibold text-muted">
+              {heads.builder}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.topic} className="border-b border-line last:border-b-0 align-top">
+              <th scope="row" className="p-5 font-semibold">
+                {row.topic}
+              </th>
+              <td className="p-5 text-ink-soft">{row.code}</td>
+              <td className="p-5 text-muted">{row.builder}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId }) {
   const service = serviceCopy(id, locale);
@@ -30,6 +110,12 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
   const faqs = faqFor(service.routeId, locale);
   const meta = metaFor(service.routeId, locale);
   const contactHref = `${pathFor("contact", locale)}?service=${service.enquiry}`;
+  const money = (() => {
+    const plan = planFor(service.routeId);
+    const value = plan ? (locale === "ro" ? plan.ron : plan.eur) : undefined;
+    if (value?.kind !== "from" || value.amount == null || value.period) return undefined;
+    return { amount: value.amount, currency: locale === "ro" ? "RON" : "EUR" };
+  })();
   let n = 0;
   const next = () => ++n;
   const count = (value: number, word: string) => `${String(value).padStart(2, "0")} ${word}`;
@@ -42,7 +128,7 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
           { name: copy.h1, path },
         ])}
       />
-      <JsonLd data={serviceJsonLd({ name: copy.h1, description: meta.description, path })} />
+      <JsonLd data={serviceJsonLd({ name: copy.h1, description: meta.description, path, price: money })} />
       {faqs.length > 0 ? <JsonLd data={faqJsonLd(faqs)} /> : null}
 
       <PageHero
@@ -58,7 +144,7 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
             </div>
             <div>
               <dt>{t.first}</dt>
-              <dd>{t.firstValue}</dd>
+              <dd>{copy.firstStep ?? t.firstValue}</dd>
             </div>
             <div>
               <dt>{t.reply}</dt>
@@ -75,7 +161,15 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
         ) : null}
       </PageHero>
 
-      <Section className="pt-6 md:pt-10" crosses>
+      {copy.offers && copy.offersTitle && copy.offersFirst ? (
+        <Section className="pt-6 md:pt-10">
+          <SecHead index={next()} label={t.offers} note={count(copy.offers.length, t.options)} />
+          <h2 className="h-sec max-w-3xl">{keepHyphens(copy.offersTitle)}</h2>
+          <OfferCards offers={copy.offers} locale={locale} label={t.offers} />
+        </Section>
+      ) : null}
+
+      <Section className={copy.offersFirst ? "bg-bg-2" : "pt-6 md:pt-10"} crosses>
         <SecHead index={next()} label={t.includes} note={count(copy.includes.length, t.items)} />
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <h2 className="h-sec lg:sticky lg:top-28">{keepHyphens(copy.includesTitle)}</h2>
@@ -138,6 +232,22 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
             </div>
           </Container>
         </section>
+      ) : null}
+
+      {copy.compare && copy.compareHeads && copy.compareTitle ? (
+        <Section className="bg-bg-2">
+          <SecHead index={next()} label={t.compare} note={count(copy.compare.length, t.items)} />
+          <h2 className="h-sec max-w-3xl">{keepHyphens(copy.compareTitle)}</h2>
+          <CompareTable heads={copy.compareHeads} rows={copy.compare} />
+        </Section>
+      ) : null}
+
+      {copy.offers && copy.offersTitle && !copy.offersFirst ? (
+        <Section>
+          <SecHead index={next()} label={t.related} note={count(copy.offers.length, t.options)} />
+          <h2 className="h-sec max-w-3xl">{keepHyphens(copy.offersTitle)}</h2>
+          <OfferCards offers={copy.offers} locale={locale} label={t.related} />
+        </Section>
       ) : null}
 
       <FaqList items={faqs} locale={locale} index={next()} />

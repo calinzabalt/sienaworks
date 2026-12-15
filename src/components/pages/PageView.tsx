@@ -12,6 +12,9 @@ const serviceRoutes = {
   fix: "fix",
   maintenance: "maintenance",
   development: "development",
+  businessSite: "businessSite",
+  redesign: "redesign",
+  store: "store",
   custom: "custom",
 } as const;
 

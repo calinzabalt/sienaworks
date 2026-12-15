@@ -1,6 +1,9 @@
 import { normalizeHttpUrl, validatePublicUrl } from "./url-safety";
 
 export const enquiryServices = [
+  "site",
+  "redesign",
+  "store",
   "performance",
   "fix",
   "maintenance",

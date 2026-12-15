@@ -41,6 +41,8 @@ export function serviceJsonLd(input: {
   name: string;
   description: string;
   path: string;
+  /** Starting price, shown as a minimum price. */
+  price?: { amount: number; currency: string };
 }) {
   return {
     "@context": "https://schema.org",
@@ -53,6 +55,20 @@ export function serviceJsonLd(input: {
       name: site.name,
       url: absoluteUrl("/"),
     },
+    ...(input.price
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: absoluteUrl(input.path),
+            priceCurrency: input.price.currency,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: input.price.amount,
+              priceCurrency: input.price.currency,
+            },
+          },
+        }
+      : {}),
   };
 }
 

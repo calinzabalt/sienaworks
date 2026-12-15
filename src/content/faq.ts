@@ -213,7 +213,7 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
       {
         question: "When does a build start?",
         answer:
-          "After we agree in writing what will be built, what access is needed and what it costs. A form message is a request, not an order.",
+          "After you have seen the prototype and we have agreed in writing what will be built and what it costs. The work starts once the 50% deposit is paid. A form message is a request, not an order.",
       },
     ],
     ro: [
@@ -230,7 +230,220 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
       {
         question: "Când începe construcția?",
         answer:
-          "După ce stabilim în scris ce se construiește, ce acces este necesar și cât costă. Mesajul din formular este o solicitare, nu o comandă.",
+          "După ce vezi prototipul și stabilim în scris ce se construiește și cât costă. Lucrul începe după plata avansului de 50%. Mesajul din formular este o solicitare, nu o comandă.",
+      },
+    ],
+  },
+  businessSite: {
+    en: [
+      {
+        question: "How much does a business website cost?",
+        answer:
+          "From 790 EUR for a site of up to 5 pages. The final price depends on the number of pages, whether we write the text, extra languages and integrations. We confirm it in writing before you pay anything.",
+      },
+      {
+        question: "How long does it take?",
+        answer:
+          "You receive the prototype of the home page within 1–2 working days of agreeing the brief. After you approve it, the site is usually ready in 1–2 weeks, depending on the text, the photos and how quickly feedback comes back.",
+      },
+      {
+        question: "Do I pay before I see anything?",
+        answer:
+          "No. You see the prototype first. If you like the direction, you pay a 50% deposit and we build the site. The other 50% is paid before launch.",
+      },
+      {
+        question: "Can I edit the site myself?",
+        answer:
+          "Yes. Text, images and new posts are edited in the standard WordPress editor. The layout is protected in the code, so an edit can't break the design. We show you how it works at launch.",
+      },
+      {
+        question: "Who writes the text?",
+        answer:
+          "Usually you send the text and we arrange it on the pages. We can also write it, agreed and priced separately.",
+      },
+      {
+        question: "Who owns the site, the domain and the hosting?",
+        answer:
+          "You do. The domain and the hosting are in your name, and you get the admin account. Hosting is paid separately, to the host you choose; we can recommend one.",
+      },
+      {
+        question: "What happens after launch?",
+        answer:
+          "You can look after the site yourself, or choose a care plan from 60 EUR a month for updates, backups and monitoring.",
+      },
+    ],
+    ro: [
+      {
+        question: "Cât costă un site de prezentare?",
+        answer:
+          "De la 3.900 lei, pentru un site de până la 5 pagini. Prețul final depinde de numărul de pagini, de cine scrie textele, de limbile în plus și de integrări. Îl confirmăm în scris înainte să plătești ceva.",
+      },
+      {
+        question: "Cât durează?",
+        answer:
+          "Prototipul primei pagini îl primești în 1–2 zile lucrătoare după ce stabilim ce trebuie să conțină site-ul. După aprobare, site-ul este de obicei gata în 1–2 săptămâni, în funcție de texte, fotografii și cât de repede vine feedbackul.",
+      },
+      {
+        question: "Plătesc înainte să văd ceva?",
+        answer:
+          "Nu. Vezi întâi prototipul. Dacă îți place direcția, plătești un avans de 50% și construim site-ul. Restul de 50% se plătește înainte de lansare.",
+      },
+      {
+        question: "Pot modifica singur site-ul?",
+        answer:
+          "Da. Textele, imaginile și articolele noi se editează din editorul obișnuit WordPress. Structura paginilor este protejată în cod, așa că o modificare nu strică designul. La lansare îți arătăm cum se lucrează.",
+      },
+      {
+        question: "Cine scrie textele?",
+        answer:
+          "De obicei ne trimiți textele și le așezăm noi în pagini. Le putem și scrie noi, stabilit și plătit separat.",
+      },
+      {
+        question: "Ale cui sunt site-ul, domeniul și găzduirea?",
+        answer:
+          "Ale tale. Domeniul și găzduirea sunt pe numele tău și primești contul de administrator. Găzduirea se plătește separat, la firma pe care o alegi; îți putem recomanda una.",
+      },
+      {
+        question: "Ce se întâmplă după lansare?",
+        answer:
+          "Poți administra site-ul singur sau poți alege un plan de mentenanță de la 299 lei pe lună, cu actualizări, copii de siguranță și monitorizare.",
+      },
+    ],
+  },
+  redesign: {
+    en: [
+      {
+        question: "How much does a redesign cost?",
+        answer:
+          "From 990 EUR for a site of up to 5 pages. Larger sites, a store, text rewriting or extra languages raise the price. We confirm it in writing before you pay anything.",
+      },
+      {
+        question: "Will I lose my Google rankings?",
+        answer:
+          "We work to keep them. Pages keep their addresses where possible; where an address changes, the old one redirects (301) to the new page. Titles, descriptions and structured data move across, and after launch we check Search Console for errors.",
+      },
+      {
+        question: "Can I keep my current content?",
+        answer:
+          "Yes. We move the existing text, images and posts to the new design and tell you what deserves an update.",
+      },
+      {
+        question: "Does the site stay online during the redesign?",
+        answer:
+          "Yes. We work on a separate copy. The live site stays unchanged until you approve the new version.",
+      },
+      {
+        question: "My site is built with Elementor or another page builder. Can you keep it?",
+        answer:
+          "We rebuild it in code, without a page builder. The site gets lighter, faster and easier to maintain. If you want to keep editing it in a page builder, we are not the right fit for that project.",
+      },
+      {
+        question: "How does payment work?",
+        answer:
+          "You see a prototype of the new home page first. If you like it, you pay a 50% deposit and the other 50% before launch.",
+      },
+    ],
+    ro: [
+      {
+        question: "Cât costă un redesign?",
+        answer:
+          "De la 4.900 lei, pentru un site de până la 5 pagini. Un site mai mare, un magazin, rescrierea textelor sau limbile în plus cresc prețul. Îl confirmăm în scris înainte să plătești ceva.",
+      },
+      {
+        question: "Pierd pozițiile din Google?",
+        answer:
+          "Lucrăm ca să le păstrăm. Paginile își păstrează adresele unde se poate; unde o adresă se schimbă, cea veche redirecționează (301) spre pagina nouă. Titlurile, descrierile și datele structurate se mută și ele, iar după lansare verificăm erorile în Search Console.",
+      },
+      {
+        question: "Pot păstra conținutul de acum?",
+        answer:
+          "Da. Mutăm textele, imaginile și articolele existente în noul design și îți spunem ce ar merita actualizat.",
+      },
+      {
+        question: "Site-ul rămâne online în timpul lucrului?",
+        answer:
+          "Da. Lucrăm pe o copie separată. Site-ul live rămâne neschimbat până aprobi noua versiune.",
+      },
+      {
+        question: "Site-ul meu e făcut cu Elementor sau alt page builder. Îl puteți păstra?",
+        answer:
+          "Îl refacem în cod, fără page builder. Site-ul devine mai ușor, mai rapid și mai simplu de întreținut. Dacă vrei să-l editezi în continuare cu un page builder, nu suntem potriviți pentru acel proiect.",
+      },
+      {
+        question: "Cum se face plata?",
+        answer:
+          "Vezi întâi un prototip al noii prime pagini. Dacă îți place, plătești 50% avans, iar restul de 50% înainte de lansare.",
+      },
+    ],
+  },
+  store: {
+    en: [
+      {
+        question: "How much does a WooCommerce store cost?",
+        answer:
+          "From 1,790 EUR. The final price depends on the number of products we import, the payment and shipping providers, invoicing, product variations and languages. We confirm it in writing before you pay anything.",
+      },
+      {
+        question: "Which payments and couriers can it use?",
+        answer:
+          "Card payments through a processor such as Stripe or a local provider, bank transfer and cash on delivery, plus the couriers your business already works with, where they offer a WooCommerce integration.",
+      },
+      {
+        question: "Who adds the products?",
+        answer:
+          "You can add them yourself after a short handover, or we import them from a spreadsheet or your current store. Importing is priced by the size of the catalogue.",
+      },
+      {
+        question: "What about the legal pages?",
+        answer:
+          "The store gets pages for terms, privacy, cookies, delivery and returns, and the consumer-protection links required in your market. The legal text itself should come from you or be checked by a lawyer.",
+      },
+      {
+        question: "How long does it take?",
+        answer:
+          "The prototype comes within 1–2 working days of the brief. After approval, a store usually takes 2–3 weeks, depending on the products, the integrations and feedback.",
+      },
+      {
+        question: "How does payment work?",
+        answer:
+          "Prototype first. If you like it, you pay a 50% deposit and the other 50% before launch.",
+      },
+    ],
+    ro: [
+      {
+        question: "Cât costă un magazin online WooCommerce?",
+        answer:
+          "De la 8.900 lei. Prețul final depinde de câte produse importăm, de procesatorul de plăți și de curieri, de facturare, de variantele produselor și de limbi. Îl confirmăm în scris înainte să plătești ceva.",
+      },
+      {
+        question: "Ce plăți și ce curieri poate folosi?",
+        answer:
+          "Plată cu cardul prin procesatori precum Netopia, EuPlătesc sau Stripe, transfer bancar și ramburs, plus curierii cu care lucrezi deja (de exemplu FAN Courier, Sameday sau Cargus), acolo unde au integrare pentru WooCommerce.",
+      },
+      {
+        question: "Se pot emite facturile automat?",
+        answer:
+          "Da, prin integrarea cu programul de facturare pe care îl folosești, de exemplu SmartBill sau Oblio, dacă are modul pentru WooCommerce.",
+      },
+      {
+        question: "Cine introduce produsele?",
+        answer:
+          "Le poți introduce singur, după o scurtă instruire, sau le importăm noi dintr-un fișier Excel ori din magazinul actual. Importul se stabilește după mărimea catalogului.",
+      },
+      {
+        question: "Ce pagini legale are magazinul?",
+        answer:
+          "Termeni și condiții, confidențialitate, cookie-uri, livrare și retur, plus linkurile ANPC și SAL/SOL cerute pentru magazinele online. Textul juridic îl furnizezi tu sau îl verifică un jurist.",
+      },
+      {
+        question: "Cât durează?",
+        answer:
+          "Prototipul vine în 1–2 zile lucrătoare de la stabilirea cerințelor. După aprobare, un magazin durează de obicei 2–3 săptămâni, în funcție de produse, integrări și feedback.",
+      },
+      {
+        question: "Cum se face plata?",
+        answer:
+          "Întâi prototipul. Dacă îți place, plătești 50% avans, iar restul de 50% înainte de lansare.",
       },
     ],
   },
@@ -273,13 +486,19 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
   pricing: {
     en: [
       {
-        question: "Why are the prices confirmed on request?",
+        question: "Are these final prices?",
         answer:
-          "The price depends on the website and the size of the work. Once we know both, we reply with the price.",
+          "No. They are starting prices. The final price depends on the website and the size of the work, and we confirm it in writing before you pay anything.",
       },
       {
-        question: "What does the price include?",
-        answer: "What is included is agreed before the work begins.",
+        question: "What does the starting price include?",
+        answer:
+          "It is a starting point. Each service page lists what is usually included, and the exact scope is agreed before the work begins.",
+      },
+      {
+        question: "Do I pay before I see anything?",
+        answer:
+          "Not for a new website, a redesign or a store. You see a prototype first. If you like the direction, you pay 50% to start and the other 50% before launch.",
       },
       {
         question: "Do the prices include VAT?",
@@ -303,8 +522,9 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
         answer: "Este un punct de pornire. Ce este inclus se stabilește înainte să începem.",
       },
       {
-        question: "De ce la unele planuri scrie „Confirmat la cerere”?",
-        answer: "Acolo unde suma nu este trecută încă, o confirmăm când ne scrii.",
+        question: "Plătesc înainte să văd ceva?",
+        answer:
+          "Nu, pentru un site nou, un redesign sau un magazin. Vezi întâi un prototip. Dacă îți place direcția, plătești 50% avans, iar restul de 50% înainte de lansare.",
       },
       {
         question: "Prețurile includ TVA?",

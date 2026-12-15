@@ -129,9 +129,9 @@ export function pricingPageCopy(locale: Locale) {
 
   return {
     eyebrow: "Pricing",
-    title: "A price for your website, confirmed on request.",
+    title: "Starting prices, not final offers.",
     intro:
-      "We confirm each price when you ask. It depends on the website and the size of the work. The health check is free.",
+      "The amounts below are starting prices, in EUR. The final price depends on the website and the size of the work. The health check is free.",
     note: "Before we start, we agree what is included.",
     details: "Service details",
     startHere: "Start here",

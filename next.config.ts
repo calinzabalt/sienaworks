@@ -48,7 +48,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/services/woocommerce-development",
-        destination: "/services/website-development",
+        destination: "/services/woocommerce-store",
         permanent: true,
       },
       {

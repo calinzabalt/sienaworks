@@ -3,6 +3,9 @@ import type { Locale } from "./types";
 
 const serviceLabels: Record<Locale, Record<EnquiryService, string>> = {
   en: {
+    site: "New business website",
+    redesign: "Website redesign",
+    store: "New WooCommerce store",
     performance: "Website performance",
     fix: "Fix and recovery",
     maintenance: "Maintenance and monitoring",
@@ -14,6 +17,9 @@ const serviceLabels: Record<Locale, Record<EnquiryService, string>> = {
     unsure: "Not sure yet",
   },
   ro: {
+    site: "Site de prezentare nou",
+    redesign: "Redesign site",
+    store: "Magazin online nou",
     performance: "Optimizare performanță",
     fix: "Reparații și recuperare",
     maintenance: "Mentenanță și monitorizare",

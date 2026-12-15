@@ -55,14 +55,50 @@ const meta: Record<RouteId, Record<Locale, PageMeta>> = {
   },
   development: {
     en: {
-      title: "Website Development & Redesign",
+      title: "WordPress Websites for Businesses",
       description:
-        "Business websites, WordPress builds and redesigns with attention to usability, maintainability and performance.",
+        "Business websites, redesigns and WooCommerce stores, written in code with no page builder. Prices from 790 EUR, with a prototype before you pay.",
     },
     ro: {
-      title: "Dezvoltare web",
+      title: "Creare site web pentru firme, pe WordPress",
       description:
-        "Site-uri de prezentare, proiecte WordPress și redesign, cu atenție la utilizare, mentenanță și performanță.",
+        "Site de prezentare, redesign și magazin online, pe WordPress scris în cod, fără page builder. De la 3.900 lei, cu prototip înainte de avans.",
+    },
+  },
+  businessSite: {
+    en: {
+      title: "Business Website on WordPress, from 790 EUR",
+      description:
+        "A WordPress business website written in code, with no page builder. See the prototype before you pay the 50% deposit. From 790 EUR.",
+    },
+    ro: {
+      title: "Creare site de prezentare WordPress, de la 3.900 lei",
+      description:
+        "Site de prezentare pe WordPress, scris în cod, fără page builder. Vezi prototipul înainte să plătești avansul de 50%. De la 3.900 lei.",
+    },
+  },
+  redesign: {
+    en: {
+      title: "WordPress Website Redesign, from 990 EUR",
+      description:
+        "A redesign that keeps your content and Google rankings: new design, clean code, faster pages. Prototype first, then a 50% deposit. From 990 EUR.",
+    },
+    ro: {
+      title: "Redesign site WordPress, de la 4.900 lei",
+      description:
+        "Redesign care păstrează conținutul și pozițiile din Google: design nou, cod curat, pagini rapide. Prototip întâi, apoi avans 50%. De la 4.900 lei.",
+    },
+  },
+  store: {
+    en: {
+      title: "WooCommerce Store Development, from 1,790 EUR",
+      description:
+        "A WooCommerce online store with payments, shipping and legal pages, built in code with no page builder. Prototype before the deposit. From 1,790 EUR.",
+    },
+    ro: {
+      title: "Creare magazin online WooCommerce, de la 8.900 lei",
+      description:
+        "Magazin online WooCommerce cu plăți, curierat, facturare și pagini legale, în cod, fără page builder. Prototip înainte de avans. De la 8.900 lei.",
     },
   },
   custom: {
@@ -105,12 +141,12 @@ const meta: Record<RouteId, Record<Locale, PageMeta>> = {
     en: {
       title: "Pricing",
       description:
-        "Prices for technical website services, confirmed on request. The price depends on the website and the size of the work.",
+        "Starting prices in EUR for business websites, redesigns, WooCommerce stores, WordPress fixes, speed work and monthly care.",
     },
     ro: {
       title: "Prețuri",
       description:
-        "Prețuri de pornire orientative pentru servicii tehnice de site. Prețul final depinde de domeniu, acces și starea site-ului.",
+        "Prețuri de pornire, în lei: site de prezentare, redesign, magazin online, reparații și viteză WordPress, mentenanță lunară.",
     },
   },
   about: {

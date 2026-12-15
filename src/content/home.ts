@@ -101,7 +101,7 @@ const en: HomeCopy = {
     allCases: "All case studies",
     video: "Video · 1 min",
     services: "Services",
-    pricesNote: "prices on request",
+    pricesNote: "starting prices, in EUR",
     startHere: "Start here",
     process: "Process",
     steps: "05 steps",

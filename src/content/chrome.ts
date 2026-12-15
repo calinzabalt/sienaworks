@@ -62,6 +62,18 @@ export function chrome(locale: Locale) {
 export function serviceNav(locale: Locale) {
   return [
     {
+      href: pathFor("businessSite", locale),
+      label: locale === "ro" ? "Creare site de prezentare" : "Business Website",
+    },
+    {
+      href: pathFor("redesign", locale),
+      label: locale === "ro" ? "Redesign site" : "Website Redesign",
+    },
+    {
+      href: pathFor("store", locale),
+      label: locale === "ro" ? "Magazin online WooCommerce" : "WooCommerce Store",
+    },
+    {
       href: pathFor("performance", locale),
       label: locale === "ro" ? "Optimizare performanță" : "Website Performance",
     },
