@@ -3,16 +3,23 @@ import { absoluteUrl, site } from "@/content/site";
 import type { FaqItem } from "@/content/faq";
 import type { Locale } from "@/content/types";
 
-export function organizationJsonLd() {
+const organizationDescription: Record<Locale, string> = {
+  en: "WordPress websites, redesigns and WooCommerce stores written in code, plus repairs, speed work, maintenance and custom development.",
+  ro: "Creare site de prezentare, redesign și magazin online pe WordPress scris în cod, plus reparații, viteză, mentenanță și dezvoltare personalizată.",
+};
+
+export function organizationJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.name,
     url: absoluteUrl("/"),
+    logo: absoluteUrl("/apple-icon.png"),
     email: site.email,
     telephone: site.phone,
-    description:
-      "Technical website services: speed, repairs, maintenance, new websites and custom development.",
+    description: organizationDescription[locale],
+    areaServed: { "@type": "Country", name: "Romania" },
+    ...(site.profiles.length > 0 ? { sameAs: [...site.profiles] } : {}),
     address: {
       "@type": "PostalAddress",
       addressLocality: "Zăbalț",

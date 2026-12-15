@@ -20,7 +20,7 @@ export function Document({
   return (
     <html lang={locale} data-scroll-behavior="smooth" className={`${fontClassName} h-full antialiased`}>
       <body className="flex min-h-full min-w-0 flex-col bg-bg text-ink">
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={organizationJsonLd(locale)} />
         <JsonLd data={websiteJsonLd(locale)} />
         <a href="#main" className="skip-link">
           {copy.skip}

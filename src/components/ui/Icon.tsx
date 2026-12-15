@@ -10,7 +10,8 @@ export type IconName =
   | "bolt"
   | "check"
   | "chat"
-  | "mail";
+  | "mail"
+  | "cart";
 
 const paths: Record<IconName, React.ReactNode> = {
   gauge: (
@@ -34,6 +35,13 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   code: <path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13" />,
+  cart: (
+    <>
+      <path d="M3.5 4.5h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h7.6a1.5 1.5 0 0 0 1.5-1.1l1.6-6.3H6.6" />
+      <circle cx="10" cy="19.3" r="1.2" />
+      <circle cx="16.5" cy="19.3" r="1.2" />
+    </>
+  ),
   search: (
     <>
       <circle cx="11" cy="11" r="6" />

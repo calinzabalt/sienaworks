@@ -64,7 +64,7 @@ export function createMetadata({
 
 export function createCaseStudyMetadata(study: CaseStudy, locale: Locale): Metadata {
   const copy = study.copy[locale];
-  const title = `${study.client}: ${locale === "ro" ? "studiu de caz" : "case study"}`;
+  const title = copy.seoTitle ?? `${study.client}: ${locale === "ro" ? "studiu de caz" : "case study"}`;
   const description = copy.seoDescription;
   const url = absoluteUrl(caseStudyPath(study.slug, locale));
   const poster = copy.video?.landscape.poster;

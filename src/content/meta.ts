@@ -5,15 +5,15 @@ type PageMeta = { title: string; description: string; absolute?: boolean };
 const meta: Record<RouteId, Record<Locale, PageMeta>> = {
   home: {
     en: {
-      title: "Sienaworks | Website Fixes, Performance & Development",
+      title: "Sienaworks | WordPress Websites, Redesigns & Care",
       description:
-        "Website troubleshooting, speed optimization, maintenance and custom development for businesses that depend on their websites.",
+        "New WordPress websites, redesigns and WooCommerce stores written in code, plus fixes, speed work and monthly care for businesses that depend on their site.",
       absolute: true,
     },
     ro: {
-      title: "Sienaworks | Reparații WordPress, Viteză și Dezvoltare Web",
+      title: "Sienaworks | Creare site, redesign și mentenanță WordPress",
       description:
-        "Reparații WordPress, optimizare viteză, mentenanță și dezvoltare web pentru afaceri care depind de site-ul lor.",
+        "Creare site de prezentare, redesign și magazin online pe WordPress scris în cod, plus reparații, viteză și mentenanță pentru afaceri care depind de site.",
       absolute: true,
     },
   },

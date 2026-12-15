@@ -144,10 +144,28 @@ const en: HomeCopy = {
     },
   ],
   problemsCta: "Find Out What's Wrong",
-  servicesTitle: "The technical support your website needs.",
+  servicesTitle: "New websites, redesigns and the technical care that follows.",
   servicesIntro:
-    "From a one-off fix to ongoing technical care, choose the level of support that fits your business.",
+    "From a new site or a redesign to a one-off fix or monthly care, choose what fits your business.",
   services: [
+    {
+      routeId: "businessSite",
+      title: "Business Website",
+      text: "A new WordPress site written in code, with no page builder. You see a prototype before you pay.",
+      cta: "See the business website offer",
+    },
+    {
+      routeId: "redesign",
+      title: "Website Redesign",
+      text: "A new design and clean code for an existing site, keeping its content and Google rankings.",
+      cta: "See the redesign offer",
+    },
+    {
+      routeId: "store",
+      title: "WooCommerce Store",
+      text: "An online store with payments, shipping and the legal pages it needs, ready to sell.",
+      cta: "See the store offer",
+    },
     {
       routeId: "performance",
       title: "Website Performance",
@@ -165,12 +183,6 @@ const en: HomeCopy = {
       title: "Maintenance & Monitoring",
       text: "Keep software maintained, monitor availability and catch technical issues earlier.",
       cta: "Explore Website Care",
-    },
-    {
-      routeId: "development",
-      title: "Website Development & Redesign",
-      text: "Build a new business website or improve an existing one with a maintainable, performance-conscious approach.",
-      cta: "Explore Development",
     },
     {
       routeId: "custom",
@@ -329,10 +341,28 @@ const ro: HomeCopy = {
     },
   ],
   problemsCta: "Află ce probleme are site-ul",
-  servicesTitle: "Suportul tehnic de care are nevoie site-ul tău.",
+  servicesTitle: "Site-uri noi, redesign și grija tehnică de după lansare.",
   servicesIntro:
-    "De la o reparație punctuală până la mentenanță recurentă, alegem împreună soluția potrivită.",
+    "De la un site nou sau un redesign până la o reparație punctuală sau mentenanță lunară, alege ce se potrivește afacerii tale.",
   services: [
+    {
+      routeId: "businessSite",
+      title: "Creare site de prezentare",
+      text: "Site nou pe WordPress, scris în cod, fără page builder. Vezi prototipul înainte să plătești.",
+      cta: "Vezi oferta pentru site de prezentare",
+    },
+    {
+      routeId: "redesign",
+      title: "Redesign site",
+      text: "Design nou și cod curat pentru un site existent, cu conținutul și pozițiile din Google păstrate.",
+      cta: "Vezi oferta de redesign",
+    },
+    {
+      routeId: "store",
+      title: "Magazin online WooCommerce",
+      text: "Magazin cu plăți online, curierat, facturare și paginile legale obligatorii, gata de vânzare.",
+      cta: "Vezi oferta pentru magazin online",
+    },
     {
       routeId: "performance",
       title: "Optimizare performanță",
@@ -350,12 +380,6 @@ const ro: HomeCopy = {
       title: "Mentenanță și monitorizare",
       text: "Menținerea software-ului actualizat și monitorizarea disponibilității ajută la identificarea mai rapidă a problemelor.",
       cta: "Vezi mentenanța",
-    },
-    {
-      routeId: "development",
-      title: "Dezvoltare web și redesign",
-      text: "Construim site-uri de prezentare sau îmbunătățim site-uri existente, cu accent pe performanță și mentenabilitate.",
-      cta: "Vezi serviciile de dezvoltare",
     },
     {
       routeId: "custom",

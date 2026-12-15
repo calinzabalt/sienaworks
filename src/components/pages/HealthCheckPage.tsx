@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HealthForm } from "@/components/contact/HealthForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
@@ -58,6 +59,10 @@ export function HealthCheckPage({ locale }: { locale: Locale }) {
                   {copy.contactCta}
                 </Button>
               </div>
+              <p className="mt-6 border-t border-line pt-5 leading-relaxed text-muted">{copy.redesignText}</p>
+              <Link href={pathFor("redesign", locale)} className="action-link mt-3 inline-block">
+                {copy.redesignCta} →
+              </Link>
             </div>
           </div>
           <div>

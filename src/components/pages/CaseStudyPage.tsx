@@ -42,6 +42,18 @@ const labels = {
     ctaText: "Describe what you need, or start with a free technical check. You get a written reply within 24–48 working hours.",
     ctaPrimary: "Describe the project",
     ctaSecondary: "Free health check",
+    similar: {
+      businessSite: {
+        title: "Want a similar website?",
+        text: "A business website starts from 790 EUR, written in code with no page builder. You see a prototype before you pay.",
+        cta: "See the business website offer",
+      },
+      custom: {
+        title: "Have a platform or a website to build?",
+        text: "Custom features and web apps are scoped after we understand the problem. You get a written reply within 24–48 working hours.",
+        cta: "See custom development",
+      },
+    },
   },
   ro: {
     cases: "Studii de caz",
@@ -71,6 +83,18 @@ const labels = {
     ctaText: "Descrie ce ai nevoie sau începe cu o verificare tehnică gratuită. Primești un răspuns scris în 24–48 de ore lucrătoare.",
     ctaPrimary: "Descrie proiectul",
     ctaSecondary: "Verificare gratuită",
+    similar: {
+      businessSite: {
+        title: "Vrei un site similar?",
+        text: "Un site de prezentare pornește de la 3.900 lei, scris în cod, fără page builder. Vezi prototipul înainte să plătești.",
+        cta: "Vezi oferta pentru site de prezentare",
+      },
+      custom: {
+        title: "Ai o platformă sau un site de construit?",
+        text: "Funcțiile personalizate și aplicațiile web se stabilesc după ce înțelegem problema. Primești un răspuns scris în 24–48 de ore lucrătoare.",
+        cta: "Vezi dezvoltarea personalizată",
+      },
+    },
   },
 } as const;
 
@@ -102,6 +126,7 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
   const path = caseStudyPath(study.slug, locale);
   const all = publishedCaseStudies();
   const nextStudy = all.length > 1 ? all[(all.findIndex((item) => item.slug === study.slug) + 1) % all.length] : undefined;
+  const similar = study.related && study.related in t.similar ? t.similar[study.related as keyof typeof t.similar] : undefined;
   let n = 0;
   const next = () => ++n;
 
@@ -408,13 +433,14 @@ export function CaseStudyPage({ study, locale }: { study: CaseStudy; locale: Loc
       <CtaBand
         locale={locale}
         kicker={t.ctaKicker}
-        title={t.ctaTitle}
-        text={t.ctaText}
+        title={similar?.title ?? t.ctaTitle}
+        text={similar?.text ?? t.ctaText}
         primary={{ label: t.ctaPrimary, href: pathFor("contact", locale) }}
-        secondary={{
-          label: t.ctaSecondary,
-          href: pathFor("healthCheck", locale),
-        }}
+        secondary={
+          similar && study.related
+            ? { label: similar.cta, href: pathFor(study.related, locale) }
+            : { label: t.ctaSecondary, href: pathFor("healthCheck", locale) }
+        }
       />
     </>
   );

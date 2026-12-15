@@ -25,6 +25,9 @@ const serviceIcons: Partial<Record<RouteId, IconName>> = {
   fix: "wrench",
   maintenance: "shield",
   development: "layout",
+  businessSite: "layout",
+  redesign: "refresh",
+  store: "cart",
   custom: "code",
   healthCheck: "search",
 };
@@ -132,7 +135,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           {copy.services.map((service, i) => {
             const isHealth = service.routeId === "healthCheck";
             return (
-              <Link key={service.routeId} href={pathFor(service.routeId, locale)} className={isHealth ? "svc is-dark" : "svc"}>
+              <Link
+                key={service.routeId}
+                href={pathFor(service.routeId, locale)}
+                // With 8 cards in 3 columns, the health check fills the last row.
+                className={isHealth ? (copy.services.length % 3 === 2 ? "svc is-dark lg:col-span-2" : "svc is-dark") : "svc"}
+              >
                 <div className="flex items-center justify-between">
                   <span className={`mono text-[11px] tracking-[0.14em] ${isHealth ? "text-mint" : "text-soft"}`}>
                     {isHealth ? l.startHere.toUpperCase() : `${l.services.toUpperCase()} · ${String(i + 1).padStart(2, "0")}`}
