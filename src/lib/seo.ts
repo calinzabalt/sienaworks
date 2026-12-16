@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { metaFor } from "@/content/meta";
-import { caseStudyPath, pathFor } from "@/content/routes";
+import { caseStudyPath, guidePath, pathFor } from "@/content/routes";
 import type { CaseStudy } from "@/content/case-studies";
+import { fillPrices, guideSlug, type Guide } from "@/content/guides";
 import { absoluteUrl, site } from "@/content/site";
 import type { Locale, RouteId } from "@/content/types";
 
@@ -96,6 +97,43 @@ export function createCaseStudyMetadata(study: CaseStudy, locale: Locale): Metad
       images,
     },
     twitter: { card: "summary_large_image", title, description, images },
+    robots: { index: true, follow: true },
+  };
+}
+
+export function createGuideMetadata(guide: Guide, locale: Locale): Metadata {
+  const copy = guide[locale];
+  const title = copy.seoTitle;
+  const description = fillPrices(copy.seoDescription, locale);
+  const url = absoluteUrl(guidePath(guideSlug(guide, locale), locale));
+  const image =
+    locale === "ro"
+      ? { url: "/share/ro", width: 1200, height: 630, alt: "Sienaworks — servicii tehnice pentru site-uri" }
+      : { url: "/share/en", width: 1200, height: 630, alt: "Sienaworks — technical website services" };
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: absoluteUrl(guidePath(guideSlug(guide, "en"), "en")),
+        ro: absoluteUrl(guidePath(guideSlug(guide, "ro"), "ro")),
+        "x-default": absoluteUrl(guidePath(guideSlug(guide, "en"), "en")),
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: site.name,
+      locale: locale === "ro" ? "ro_RO" : "en_GB",
+      type: "article",
+      publishedTime: guide.published,
+      modifiedTime: guide.updated,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     robots: { index: true, follow: true },
   };
 }

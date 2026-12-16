@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { caseStudyPath, pathFor } from "@/content/routes";
+import { caseStudyPath, guidePath, pathFor } from "@/content/routes";
+import { allGuides, guideSlug } from "@/content/guides";
 import { publishedCaseStudies } from "@/content/case-studies";
 import { absoluteUrl } from "@/content/site";
 import { routeIds, type Locale } from "@/content/types";
@@ -19,7 +20,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  return [...pages(), ...studies];
+  const guides = allGuides().flatMap((guide) => {
+    const languages = {
+      en: absoluteUrl(guidePath(guideSlug(guide, "en"), "en")),
+      ro: absoluteUrl(guidePath(guideSlug(guide, "ro"), "ro")),
+      "x-default": absoluteUrl(guidePath(guideSlug(guide, "en"), "en")),
+    };
+    return (["en", "ro"] as Locale[]).map((locale) => ({
+      url: absoluteUrl(guidePath(guideSlug(guide, locale), locale)),
+      lastModified: guide.updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: { languages },
+    }));
+  });
+
+  return [...pages(), ...studies, ...guides];
 }
 
 function pages(): MetadataRoute.Sitemap {

@@ -9,17 +9,18 @@ import { Ruler } from "@/components/ui/Ruler";
 import { SecHead, Section } from "@/components/ui/Section";
 import { chrome } from "@/content/chrome";
 import { faqFor } from "@/content/faq";
+import { guideById, guideSlug } from "@/content/guides";
 import { metaFor } from "@/content/meta";
 import { planFor, shortPrice } from "@/content/pricing";
-import { pathFor } from "@/content/routes";
+import { guidePath, pathFor } from "@/content/routes";
 import { serviceCopy, type CompareRow, type ServiceId, type ServiceOffer } from "@/content/services";
 import type { Locale } from "@/content/types";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { keepHyphens } from "@/lib/text";
 
 const labels = {
-  en: { includes: "Scope", deliverables: "Deliverables", process: "Process", limits: "Good to know", price: "Price", first: "First step", firstValue: "Free health check", reply: "Reply", replyValue: "In writing, 24–48 working hours", items: "items", steps: "steps", offers: "Projects", related: "Related", compare: "Code vs builder", options: "options" },
-  ro: { includes: "Ce include", deliverables: "Ce primești", process: "Proces", limits: "Bine de știut", price: "Preț", first: "Primul pas", firstValue: "Verificare gratuită", reply: "Răspuns", replyValue: "Scris, în 24–48 de ore lucrătoare", items: "puncte", steps: "pași", offers: "Proiecte", related: "Înrudite", compare: "Cod vs builder", options: "opțiuni" },
+  en: { includes: "Scope", deliverables: "Deliverables", process: "Process", limits: "Good to know", price: "Price", first: "First step", firstValue: "Free health check", reply: "Reply", replyValue: "In writing, 24–48 working hours", items: "items", steps: "steps", offers: "Projects", related: "Related", compare: "Code vs builder", options: "options", guide: "Guide" },
+  ro: { includes: "Ce include", deliverables: "Ce primești", process: "Proces", limits: "Bine de știut", price: "Preț", first: "Primul pas", firstValue: "Verificare gratuită", reply: "Răspuns", replyValue: "Scris, în 24–48 de ore lucrătoare", items: "puncte", steps: "pași", offers: "Proiecte", related: "Înrudite", compare: "Cod vs builder", options: "opțiuni", guide: "Ghid" },
 } as const;
 
 function OfferCards({ offers, locale, label }: { offers: ServiceOffer[]; locale: Locale; label: string }) {
@@ -110,6 +111,7 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
   const faqs = faqFor(service.routeId, locale);
   const meta = metaFor(service.routeId, locale);
   const contactHref = `${pathFor("contact", locale)}?service=${service.enquiry}`;
+  const guide = copy.guide ? guideById(copy.guide) : undefined;
   const money = (() => {
     const plan = planFor(service.routeId);
     const value = plan ? (locale === "ro" ? plan.ron : plan.eur) : undefined;
@@ -229,6 +231,17 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
                   </li>
                 ))}
               </ul>
+              {guide ? (
+                <p className="m-0 mt-6 border-t border-line pt-5 text-[0.97rem]">
+                  <span className="label-mono mr-2 text-[0.68rem] text-soft">{t.guide}</span>
+                  <Link
+                    href={guidePath(guideSlug(guide, locale), locale)}
+                    className="font-medium text-accent-hover underline decoration-1 underline-offset-[3px] hover:text-ink"
+                  >
+                    {guide[locale].title} →
+                  </Link>
+                </p>
+              ) : null}
             </div>
           </Container>
         </section>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { caseStudyPath, matchRoute, pathFor, routes, switchLocale } from "./routes";
+import { caseStudyPath, guidePath, matchRoute, pathFor, routes, switchLocale } from "./routes";
 import { routeIds } from "./types";
 
 test("every public route has a unique English and Romanian path", () => {
@@ -43,4 +43,13 @@ test("case study detail pages switch language and keep their slug", () => {
   assert.equal(switchLocale("/case-studies/abcrypto", "ro"), "/ro/studii-de-caz/abcrypto");
   assert.equal(switchLocale("/ro/studii-de-caz/abcrypto/", "en"), "/case-studies/abcrypto");
   assert.equal(switchLocale("/case-studies", "ro"), "/ro/studii-de-caz");
+});
+
+test("guide pages switch language to the guide's own slug", () => {
+  assert.equal(matchRoute("/ro/ghiduri")?.id, "guides");
+  assert.equal(guidePath("cat-costa-un-site-de-prezentare", "ro"), "/ro/ghiduri/cat-costa-un-site-de-prezentare");
+  assert.equal(switchLocale("/ro/ghiduri/cat-costa-un-site-de-prezentare", "en"), "/guides/business-website-cost");
+  assert.equal(switchLocale("/guides/business-website-cost/", "ro"), "/ro/ghiduri/cat-costa-un-site-de-prezentare");
+  assert.equal(switchLocale("/guides/missing", "ro"), "/ro/ghiduri");
+  assert.equal(switchLocale("/guides", "ro"), "/ro/ghiduri");
 });

@@ -14,6 +14,7 @@ export const routeIds = [
   "custom",
   "healthCheck",
   "caseStudies",
+  "guides",
   "pricing",
   "about",
   "contact",

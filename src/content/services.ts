@@ -1,4 +1,5 @@
 import type { EnquiryService } from "../lib/enquiry";
+import type { GuideId } from "./guide-slugs";
 import type { Locale, RouteId } from "./types";
 
 export type ServiceId =
@@ -36,6 +37,8 @@ export type ServiceCopy = {
   deliverables?: Block[];
   limitsTitle?: string;
   limits?: string[];
+  /** A guide linked under the price notes. */
+  guide?: GuideId;
   processTitle?: string;
   process?: Block[];
   primaryCta: string;
@@ -497,6 +500,7 @@ export const serviceList: ServiceDefinition[] = [
         "Integrations: online booking, CRM, newsletter or other services.",
         "Hosting and the domain are paid separately, in your name.",
       ],
+      guide: "business-website-cost",
       ...compareFor("en"),
       offersTitle: "Related services",
       offers: [
@@ -541,6 +545,7 @@ export const serviceList: ServiceDefinition[] = [
         "Integrări: programări online, CRM, newsletter sau alte servicii.",
         "Găzduirea și domeniul se plătesc separat, pe numele tău.",
       ],
+      guide: "business-website-cost",
       ...compareFor("ro"),
       offersTitle: "Servicii înrudite",
       offers: [

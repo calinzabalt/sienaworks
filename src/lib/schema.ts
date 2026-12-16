@@ -140,3 +140,29 @@ export function caseStudyJsonLd(input: {
       : {}),
   };
 }
+
+export function articleJsonLd(input: {
+  headline: string;
+  description: string;
+  path: string;
+  locale: Locale;
+  published: string;
+  updated: string;
+}) {
+  const url = absoluteUrl(input.path);
+  const organization = { "@type": "Organization", name: site.name, url: absoluteUrl("/") };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    inLanguage: input.locale,
+    datePublished: input.published,
+    dateModified: input.updated,
+    image: absoluteUrl(`/share/${input.locale}`),
+    author: organization,
+    publisher: { ...organization, logo: { "@type": "ImageObject", url: absoluteUrl("/apple-icon.png") } },
+  };
+}

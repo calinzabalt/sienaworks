@@ -137,6 +137,18 @@ const meta: Record<RouteId, Record<Locale, PageMeta>> = {
         "Proiecte reale Sienaworks: o platformă crypto cu abonamente, un site de lead-uri pentru panouri solare și un SaaS video cu AI.",
     },
   },
+  guides: {
+    en: {
+      title: "Website Guides for Small Businesses",
+      description:
+        "Plain guides on business websites: what they cost, what to ask before you order one and how to keep a WordPress site fast and safe.",
+    },
+    ro: {
+      title: "Ghiduri despre site-uri pentru firme",
+      description:
+        "Ghiduri pe înțeles despre site-ul firmei: cât costă, ce întrebi înainte să comanzi unul și cum îl păstrezi rapid și sigur.",
+    },
+  },
   pricing: {
     en: {
       title: "Pricing",

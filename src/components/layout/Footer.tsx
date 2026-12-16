@@ -14,6 +14,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const company = [
     { href: pathFor("healthCheck", locale), label: copy.health },
     { href: pathFor("caseStudies", locale), label: copy.caseStudies },
+    { href: pathFor("guides", locale), label: copy.guides },
     { href: pathFor("pricing", locale), label: copy.pricing },
     { href: pathFor("about", locale), label: copy.about },
     { href: pathFor("contact", locale), label: copy.contact },

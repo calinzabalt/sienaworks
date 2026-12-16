@@ -1,3 +1,4 @@
+import { guideIdForSlug, guideSlugsFor } from "./guide-slugs";
 import { routeIds, type Locale, type RouteId } from "./types";
 
 export const routes: Record<RouteId, Record<Locale, string>> = {
@@ -39,6 +40,7 @@ export const routes: Record<RouteId, Record<Locale, string>> = {
     ro: "/ro/verificare-gratuita-site",
   },
   caseStudies: { en: "/case-studies", ro: "/ro/studii-de-caz" },
+  guides: { en: "/guides", ro: "/ro/ghiduri" },
   pricing: { en: "/pricing", ro: "/ro/preturi" },
   about: { en: "/about", ro: "/ro/despre" },
   contact: { en: "/contact", ro: "/ro/contact" },
@@ -93,9 +95,33 @@ export function matchCaseStudy(pathname: string): { slug: string; locale: Locale
   return null;
 }
 
+/** Detail page of a guide: /guides/{slug} and /ro/ghiduri/{slug}. Slugs differ per language. */
+export function guidePath(slug: string, locale: Locale) {
+  return `${routes.guides[locale]}/${slug}`;
+}
+
+/** The slug when the path is a guide detail page, else null. */
+export function matchGuide(pathname: string): { slug: string; locale: Locale } | null {
+  const path = normalizePath(pathname);
+  for (const locale of ["en", "ro"] as const) {
+    const prefix = `${routes.guides[locale]}/`;
+    if (path.startsWith(prefix)) {
+      const slug = path.slice(prefix.length);
+      if (slug && !slug.includes("/")) return { slug, locale };
+    }
+  }
+  return null;
+}
+
 export function switchLocale(pathname: string, target: Locale) {
   const study = matchCaseStudy(pathname);
   if (study) return caseStudyPath(study.slug, target);
+  const guide = matchGuide(pathname);
+  if (guide) {
+    const id = guideIdForSlug(guide.slug, guide.locale);
+    const slugs = id ? guideSlugsFor(id) : undefined;
+    return slugs ? guidePath(slugs[target], target) : pathFor("guides", target);
+  }
   const match = matchRoute(pathname);
   if (!match) return pathFor("home", target);
   return pathFor(match.id, target);
