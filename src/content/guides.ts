@@ -45,7 +45,7 @@ const guides: Guide[] = [
   {
     id: "business-website-cost",
     published: "2026-12-16",
-    updated: "2026-12-16",
+    updated: "2026-12-21",
     enquiry: "site",
     related: "businessSite",
     ro: {
@@ -203,7 +203,7 @@ const guides: Guide[] = [
         { type: "h2", id: "urmatorul-pas", text: "Următorul pas" },
         {
           type: "p",
-          text: "Ai deja un site și nu știi dacă merită refăcut sau doar reparat? Începe cu [verificarea gratuită a site-ului](route:healthCheck): primești un răspuns scris, în PDF, în 24–48 de ore lucrătoare. Pornești de la zero? Scrie-ne ce face afacerea ta și îți trimitem un prototip.",
+          text: "Ai deja un site și nu știi dacă merită refăcut sau doar reparat? Citește ghidul [redesign sau site nou](/ro/ghiduri/redesign-sau-site-nou) sau începe cu [verificarea gratuită a site-ului](route:healthCheck): primești un răspuns scris, în PDF, în 24–48 de ore lucrătoare. Pornești de la zero? Scrie-ne ce face afacerea ta și îți trimitem un prototip.",
         },
       ],
       cta: {
@@ -368,13 +368,334 @@ const guides: Guide[] = [
         { type: "h2", id: "next-step", text: "Next step" },
         {
           type: "p",
-          text: "Already have a site and not sure whether it needs a rebuild or just a fix? Start with the [free website health check](route:healthCheck): you get a written reply, as a PDF, within 24–48 working hours. Starting from scratch? Tell us what your business does and we'll send you a prototype.",
+          text: "Already have a site and not sure whether it needs a rebuild or just a fix? Read our guide on [website redesign or a new website](/guides/website-redesign-or-new-website), or start with the [free website health check](route:healthCheck): you get a written reply, as a PDF, within 24–48 working hours. Starting from scratch? Tell us what your business does and we'll send you a prototype.",
         },
       ],
       cta: {
         title: "Want to see what your site could look like?",
         text: "Tell us what the business does and which pages you need. You get a prototype of the home page within 1–2 working days, before any payment.",
         primary: "Ask for a prototype",
+        secondary: "Free health check",
+      },
+    },
+  },
+  {
+    id: "redesign-or-new-site",
+    published: "2026-12-21",
+    updated: "2026-12-21",
+    enquiry: "redesign",
+    related: "redesign",
+    ro: {
+      title: "Redesign sau site nou? Cum alegi pentru firma ta",
+      seoTitle: "Redesign sau site nou? Cum alegi pentru firma ta",
+      seoDescription:
+        "Când ajunge un redesign, când merită un site nou și când e destulă o reparație. Ce se întâmplă cu pozițiile din Google și cât costă fiecare.",
+      lead:
+        "Cum îți dai seama dacă site-ul actual merită refăcut, dacă e mai bine să pornești de la zero sau dacă îl poți doar repara, fără să pierzi clienții care te găsesc pe Google.",
+      blocks: [
+        {
+          type: "p",
+          text: "Când site-ul nu mai aduce cereri de ofertă, prima reacție e de obicei „hai să facem altul”. Uneori asta e soluția bună. Alteori arunci pagini care aduc vizite de ani de zile, adrese pe care Google le cunoaște și texte care încă vând. Și uneori problema e mai mică decât pare: un modul stricat sau un site lent, care se repară fără să schimbi nimic din design. Ghidul de mai jos te ajută să alegi între cele trei variante înainte să ceri oferte.",
+        },
+        { type: "h2", id: "raspunsul-scurt", text: "Răspunsul scurt" },
+        {
+          type: "ul",
+          items: [
+            "**Alegi un redesign** când afacerea e aceeași, site-ul are conținut și pagini care aduc vizite, dar arată vechi, se încarcă greu sau e greu de modificat.",
+            "**Alegi un site nou** când afacerea s-a schimbat mult, când site-ul vechi nu are nimic de păstrat sau când nu ai încă un site.",
+            "**Alegi o reparație** când site-ul îți place și doar ceva nu merge: o eroare, un formular care nu trimite, o pagină lentă.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Dacă nu ești sigur în ce categorie intri, nu e nevoie să ghicești. [Verificarea gratuită a site-ului](route:healthCheck) îți arată, în scris, cum stă site-ul la viteză, actualizări, securitate și disponibilitate. De acolo se vede mai ușor dacă ajunge o reparație.",
+        },
+        { type: "h2", id: "diferentele", text: "Ce înseamnă fiecare variantă" },
+        {
+          type: "p",
+          text: "Cuvintele se folosesc diferit de la o firmă la alta, așa că merită să știi ce primești sub fiecare nume. La noi, diferența arată așa:",
+        },
+        {
+          type: "table",
+          head: ["Ce compari", "Redesign", "Site nou", "Reparație"],
+          rows: [
+            ["Punctul de pornire", "Site-ul actual, cu conținutul și adresele lui", "O pagină goală și ce ne spui despre afacere", "Site-ul actual, așa cum e"],
+            ["Ce se schimbă", "Designul, codul și structura, unde e nevoie", "Totul", "Doar ce e stricat sau lent"],
+            ["Ce păstrezi", "Textele, imaginile, articolele, adresele și pozițiile din Google", "Domeniul și ce texte vrei să refolosești", "Tot"],
+            ["Preț de pornire", "de la {price:redesign}", "de la {price:site}", "de la {price:fix}"],
+          ],
+        },
+        {
+          type: "p",
+          text: "Un redesign pornește de la un preț mai mare decât un site nou pentru că are mai multă muncă în spate: analizăm site-ul actual, mutăm conținutul, păstrăm adresele, pregătim redirecționările și măsurăm viteza înainte și după. Designul și codul se fac de la zero în ambele cazuri, cu o temă proprie, fără page builder.",
+        },
+        { type: "h2", id: "cand-ajunge-redesignul", text: "Semne că ai nevoie de un redesign" },
+        {
+          type: "ul",
+          items: [
+            "Site-ul primește vizite din Google, dar puțini vizitatori îți scriu sau te sună.",
+            "Arată vechi pe telefon: text mic, butoane greu de apăsat, meniuri care nu se deschid bine.",
+            "Se încarcă greu, iar cauza e tema sau page builderul, nu un singur modul.",
+            "Te temi să schimbi un text pentru că se strică așezarea paginii.",
+            "Are zeci de module instalate, din care multe nu mai folosesc la nimic.",
+            "Serviciile sunt aceleași, dar felul în care le prezinți nu mai seamănă cu firma de azi.",
+          ],
+        },
+        {
+          type: "p",
+          text: "În toate aceste cazuri, conținutul și adresele au valoare. Un [redesign site WordPress](route:redesign) le păstrează și schimbă doar ce îi ține pe clienți departe.",
+        },
+        { type: "h2", id: "cand-merita-site-nou", text: "Semne că merită un site nou" },
+        {
+          type: "ul",
+          items: [
+            "Ai schimbat ce vinzi sau cui vinzi, iar paginile vechi descriu altă afacere.",
+            "Site-ul nu primește aproape nicio vizită din Google, deci nu ai poziții de pierdut.",
+            "Textele sunt puține, vechi sau copiate, și oricum le-ai rescrie pe toate.",
+            "Nu mai ai acces la administrare sau nu știi cine a făcut site-ul și unde e găzduit.",
+            "Ai o firmă nouă și nu ai încă un site.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Atunci e mai simplu și mai ieftin să pornești curat. [Creare site de prezentare](route:businessSite) înseamnă până la 5 pagini, temă scrisă în cod, SEO tehnic de bază, formular și analitică, de la {price:site}. Dacă domeniul vechi are vechime, îl poți păstra chiar și cu un site complet nou. Dacă vrei să vinzi online, ai nevoie de un [magazin online WooCommerce](route:store), care e alt tip de proiect.",
+        },
+        { type: "h2", id: "cand-e-destula-o-reparatie", text: "Când nu ai nevoie de niciuna" },
+        {
+          type: "p",
+          text: "Nu orice problemă cere un site refăcut. Dacă designul îți place și clienții îl înțeleg, de multe ori e destul să repari ce nu merge:",
+        },
+        {
+          type: "ul",
+          items: [
+            "O eroare după o actualizare, un ecran alb sau un formular care nu mai trimite mesaje: [reparații WordPress](route:fix), de la {price:fix}.",
+            "Un site care arată bine, dar se încarcă greu pe telefon: [optimizare viteză WordPress](route:performance), de la {price:performance}.",
+            "Actualizări care se adună și copii de siguranță pe care nu le face nimeni: un [plan de mentenanță WordPress](route:maintenance), de la {price:care}.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Dacă reparațiile revin lună de lună sau viteza nu crește oricât ai optimiza, e un semn că problema e în fundația site-ului și că un redesign iese mai ieftin pe termen lung.",
+        },
+        { type: "h2", id: "pozitiile-din-google", text: "Ce se întâmplă cu pozițiile din Google" },
+        {
+          type: "p",
+          text: "Aici se pierd cei mai mulți clienți la un redesign făcut în grabă. Google ține minte adresele paginilor tale. Dacă ele dispar sau se schimbă fără redirecționare, cine caută serviciul tău ajunge pe o pagină de eroare, iar pozițiile scad. Un redesign bun face câteva lucruri ca să evite asta:",
+        },
+        {
+          type: "ol",
+          items: [
+            "Face lista paginilor care aduc vizite, din Google Analytics și Search Console, dacă le ai.",
+            "Păstrează adresele paginilor acolo unde se poate.",
+            "Pune o redirecționare permanentă (301) de la fiecare adresă schimbată spre pagina nouă.",
+            "Mută titlurile, descrierile, datele structurate și harta site-ului.",
+            "Lucrează pe o copie, iar site-ul live rămâne neschimbat până aprobi noua versiune.",
+            "Verifică Search Console în zilele de după lansare, ca erorile să fie prinse repede.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Toți acești pași sunt incluși în oferta noastră de redesign. Dacă primești o ofertă care nu pomenește redirecționările, întreabă înainte să semnezi.",
+        },
+        { type: "h2", id: "ce-pregatesti", text: "Ce să pregătești înainte să ceri oferte" },
+        {
+          type: "ul",
+          items: [
+            "Adresa site-ului și, dacă le ai, accesul de administrator, la găzduire și la domeniu.",
+            "Accesul la Google Analytics și Search Console, ca să vedem ce pagini contează.",
+            "Lista paginilor pe care clienții le folosesc cel mai des și a celor pe care nu le mai vrei.",
+            "Ce nu îți place la site-ul actual, în cuvintele tale.",
+            "Trei-patru site-uri care îți plac, chiar și din alt domeniu.",
+            "Un buget orientativ și o dată până la care ai vrea site-ul gata.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Cu acestea, orice firmă îți poate spune mai precis dacă merită un redesign sau un site nou și cât costă. Pentru o imagine a prețurilor pe piață, citește și [cât costă un site de prezentare](/ro/ghiduri/cat-costa-un-site-de-prezentare).",
+        },
+        { type: "h2", id: "cum-lucram", text: "Cum decidem împreună la Sienaworks" },
+        {
+          type: "ol",
+          items: [
+            "Ne trimiți adresa site-ului. În 24–48 de ore lucrătoare primești verificarea gratuită, în PDF, cu ce ar trebui rezolvat întâi.",
+            "Dacă alegi redesignul sau un site nou, în 1–2 zile lucrătoare primești prototipul noii prime pagini. Până aici nu plătești nimic.",
+            "Dacă îți place direcția, confirmăm în scris ce intră și prețul, iar tu plătești un avans de 50%.",
+            "Construim paginile pe o copie separată, cu conținutul și redirecționările pregătite.",
+            "Verifici site-ul pe telefon și pe calculator și ceri corecturi.",
+            "Plătești restul de 50%, trecem site-ul pe noua versiune și urmărim Search Console în zilele următoare.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Toate prețurile de pornire, pentru proiecte noi, reparații și mentenanță, sunt pe pagina de [prețuri pentru creare site și redesign](route:pricing).",
+        },
+        { type: "h2", id: "urmatorul-pas", text: "Următorul pas" },
+        {
+          type: "p",
+          text: "Dacă ai deja un site, începe cu [verificarea gratuită](route:healthCheck): e cel mai rapid mod de a afla dacă îl repari, îl refaci sau o iei de la capăt. Dacă știi deja că vrei un site refăcut, scrie-ne și îți trimitem prototipul.",
+        },
+      ],
+      cta: {
+        title: "Vrei să vezi cum ar arăta site-ul tău refăcut?",
+        text: "Trimite-ne adresa site-ului actual. Primești prototipul noii prime pagini în 1–2 zile lucrătoare, înainte de orice plată.",
+        primary: "Discută un redesign",
+        secondary: "Verificare gratuită",
+      },
+    },
+    en: {
+      title: "Website redesign or a new website? How to choose",
+      seoTitle: "Website Redesign or New Website? How to Choose",
+      seoDescription:
+        "When a redesign is enough, when a new site is worth it and when a fix will do. What happens to your Google rankings, and what each one costs.",
+      lead:
+        "How to tell whether your current site is worth rebuilding, whether you should start from scratch or whether it just needs fixing, without losing the clients who find you on Google.",
+      blocks: [
+        {
+          type: "p",
+          text: "When a site stops bringing in enquiries, the first reaction is usually \"let's make a new one\". Sometimes that is the right call. Other times you throw away pages that have brought visits for years, addresses Google knows and text that still sells. And sometimes the problem is smaller than it looks: a broken plugin or a slow site that can be fixed without touching the design. This guide helps you choose between the three before you ask for quotes.",
+        },
+        { type: "h2", id: "short-answer", text: "The short answer" },
+        {
+          type: "ul",
+          items: [
+            "**Choose a redesign** when the business is the same and the site has content and pages that bring visits, but it looks dated, loads slowly or is hard to change.",
+            "**Choose a new website** when the business has changed a lot, when the old site has nothing worth keeping or when you don't have a site yet.",
+            "**Choose a fix** when you like the site and only something isn't working: an error, a form that doesn't send, a slow page.",
+          ],
+        },
+        {
+          type: "p",
+          text: "If you're not sure which group you're in, you don't have to guess. The [free website health check](route:healthCheck) shows you, in writing, how the site does on speed, updates, security and availability. From there it is easier to see whether a fix is enough.",
+        },
+        { type: "h2", id: "the-differences", text: "What each option means" },
+        {
+          type: "p",
+          text: "These words mean different things at different companies, so it's worth knowing what you get under each name. With us, the difference looks like this:",
+        },
+        {
+          type: "table",
+          head: ["Compared", "Redesign", "New website", "Fix"],
+          rows: [
+            ["Starting point", "The current site, with its content and addresses", "A blank page and what you tell us about the business", "The current site, as it is"],
+            ["What changes", "The design, the code and the structure where needed", "Everything", "Only what is broken or slow"],
+            ["What you keep", "Text, images, posts, addresses and Google rankings", "The domain and any text you want to reuse", "Everything"],
+            ["Starting price", "from {price:redesign}", "from {price:site}", "from {price:fix}"],
+          ],
+        },
+        {
+          type: "p",
+          text: "A redesign starts at a higher price than a new site because there is more work behind it: we review the current site, move the content across, keep the addresses, set up redirects and measure speed before and after. The design and the code are made from scratch in both cases, as a custom theme with no page builder.",
+        },
+        { type: "h2", id: "when-a-redesign-is-enough", text: "Signs you need a redesign" },
+        {
+          type: "ul",
+          items: [
+            "The site gets visits from Google, but few visitors write or call.",
+            "It looks dated on a phone: small text, buttons that are hard to tap, menus that don't open properly.",
+            "It loads slowly, and the cause is the theme or the page builder, not one plugin.",
+            "You're afraid to change a sentence because the page layout breaks.",
+            "It has dozens of plugins installed, many of which no longer do anything.",
+            "The services are the same, but the way you present them no longer looks like the company you are today.",
+          ],
+        },
+        {
+          type: "p",
+          text: "In all of these cases the content and the addresses are worth something. A [WordPress website redesign](route:redesign) keeps them and changes only what keeps clients away.",
+        },
+        { type: "h2", id: "when-a-new-site-is-worth-it", text: "Signs a new website is worth it" },
+        {
+          type: "ul",
+          items: [
+            "You've changed what you sell or who you sell to, and the old pages describe a different business.",
+            "The site gets almost no visits from Google, so there are no rankings to lose.",
+            "The text is thin, old or copied, and you would rewrite all of it anyway.",
+            "You no longer have admin access, or you don't know who built the site and where it is hosted.",
+            "You have a new company and no site yet.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Then it is simpler and cheaper to start clean. Our [business website](route:businessSite) offer is up to 5 pages, a theme written in code, technical SEO basics, a form and analytics, from {price:site}. If the old domain has some age, you can keep it even with a completely new site. If you want to sell online, you need a [WooCommerce store](route:store), which is a different kind of project.",
+        },
+        { type: "h2", id: "when-a-fix-will-do", text: "When you need neither" },
+        {
+          type: "p",
+          text: "Not every problem calls for a rebuilt site. If you like the design and clients understand it, fixing what doesn't work is often enough:",
+        },
+        {
+          type: "ul",
+          items: [
+            "An error after an update, a white screen or a form that has stopped sending: [WordPress fixes](route:fix), from {price:fix}.",
+            "A site that looks good but loads slowly on a phone: [WordPress speed optimisation](route:performance), from {price:performance}.",
+            "Updates piling up and backups nobody makes: a [WordPress care plan](route:maintenance), from {price:care}.",
+          ],
+        },
+        {
+          type: "p",
+          text: "If the fixes come back month after month, or the speed won't improve however much you optimise, the problem is in the site's foundations, and a redesign will cost less in the long run.",
+        },
+        { type: "h2", id: "google-rankings", text: "What happens to your Google rankings" },
+        {
+          type: "p",
+          text: "This is where a rushed redesign loses the most clients. Google remembers your page addresses. If they disappear or change without a redirect, people searching for your service land on an error page, and rankings drop. A good redesign does a few things to avoid that:",
+        },
+        {
+          type: "ol",
+          items: [
+            "It lists the pages that bring visits, from Google Analytics and Search Console if you have them.",
+            "It keeps page addresses wherever possible.",
+            "It adds a permanent (301) redirect from every changed address to the new page.",
+            "It carries over titles, descriptions, structured data and the sitemap.",
+            "It works on a copy, and the live site stays unchanged until you approve the new version.",
+            "It checks Search Console in the days after launch, so errors are caught quickly.",
+          ],
+        },
+        {
+          type: "p",
+          text: "All of these steps are part of our redesign offer. If a quote doesn't mention redirects, ask before you sign.",
+        },
+        { type: "h2", id: "what-to-prepare", text: "What to prepare before asking for quotes" },
+        {
+          type: "ul",
+          items: [
+            "The site's address and, if you have them, the admin, hosting and domain logins.",
+            "Access to Google Analytics and Search Console, so we can see which pages matter.",
+            "A list of the pages clients use most, and of the ones you no longer want.",
+            "What you don't like about the current site, in your own words.",
+            "Three or four sites you like, even from another industry.",
+            "A rough budget and the date you'd like the site ready by.",
+          ],
+        },
+        {
+          type: "p",
+          text: "With these, any company can tell you more precisely whether you need a redesign or a new site, and what it costs. For a picture of prices, read [how much a business website costs](/guides/business-website-cost) as well.",
+        },
+        { type: "h2", id: "how-we-work", text: "How we decide together at Sienaworks" },
+        {
+          type: "ol",
+          items: [
+            "You send us the site's address. Within 24–48 working hours you get the free health check, as a PDF, with what should be dealt with first.",
+            "If you choose a redesign or a new site, you get a prototype of the new home page within 1–2 working days. You pay nothing up to here.",
+            "If you like the direction, we confirm the scope and price in writing and you pay a 50% deposit.",
+            "We build the pages on a separate copy, with the content and redirects in place.",
+            "You review the site on a phone and a computer and ask for corrections.",
+            "You pay the other 50%, we switch the site over and keep an eye on Search Console in the days after.",
+          ],
+        },
+        {
+          type: "p",
+          text: "All starting prices, for new projects, fixes and care, are on the [website and redesign pricing page](route:pricing).",
+        },
+        { type: "h2", id: "next-step", text: "Next step" },
+        {
+          type: "p",
+          text: "If you already have a site, start with the [free health check](route:healthCheck): it is the quickest way to find out whether to fix it, rebuild it or start again. If you already know you want it rebuilt, write to us and we'll send you a prototype.",
+        },
+      ],
+      cta: {
+        title: "Want to see your site rebuilt?",
+        text: "Send us the address of your current site. You get a prototype of the new home page within 1–2 working days, before any payment.",
+        primary: "Discuss a redesign",
         secondary: "Free health check",
       },
     },

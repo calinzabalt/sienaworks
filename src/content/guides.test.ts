@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseInline } from "../lib/inline";
 import { guideSlugs } from "./guide-slugs";
-import { allGuides, fillPrices, guideBySlug, guidePrice, type GuideCopy } from "./guides";
+import { allGuides, fillPrices, guideBySlug, guidePrice, guideSlug, type GuideCopy } from "./guides";
+import { guidePath, pathFor } from "./routes";
 import { routeIds, type RouteId } from "./types";
 
 function texts(copy: GuideCopy) {
@@ -56,6 +57,13 @@ test("every guide has both languages, valid links, prices and SEO lengths", () =
         for (const part of parseInline(filled)) {
           if (part.kind === "link" && part.route) {
             assert.ok(routeIds.includes(part.route as RouteId), `unknown route ${part.route}`);
+          }
+          if (part.kind === "link" && part.href?.startsWith("/")) {
+            const known = [
+              ...routeIds.map((id) => pathFor(id, locale)),
+              ...guides.map((item) => guidePath(guideSlug(item, locale), locale)),
+            ];
+            assert.ok(known.includes(part.href), `${guide.id} ${locale} links to unknown page ${part.href}`);
           }
         }
       }

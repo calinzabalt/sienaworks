@@ -587,6 +587,7 @@ export const serviceList: ServiceDefinition[] = [
         { title: "Checks", text: "Redirects, forms, speed and phone layout. You review and ask for corrections." },
         { title: "Launch", text: "You pay the other 50%, we switch the site over and check Search Console in the days after." },
       ],
+      guide: "redesign-or-new-site",
       limitsTitle: "What changes the price",
       limits: [
         "Pages beyond the 5 included.",
@@ -633,6 +634,7 @@ export const serviceList: ServiceDefinition[] = [
         { title: "Verificări", text: "Redirecționări, formulare, viteză și afișare pe telefon. Tu verifici și ceri corecturi." },
         { title: "Lansare", text: "Plătești restul de 50%, trecem site-ul pe noua versiune și verificăm Search Console în zilele următoare." },
       ],
+      guide: "redesign-or-new-site",
       limitsTitle: "Ce influențează prețul",
       limits: [
         "Pagini în plus față de cele 5 incluse.",

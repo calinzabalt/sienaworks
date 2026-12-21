@@ -10,6 +10,11 @@ export const guideSlugs = [
     en: "business-website-cost",
     ro: "cat-costa-un-site-de-prezentare",
   },
+  {
+    id: "redesign-or-new-site",
+    en: "website-redesign-or-new-website",
+    ro: "redesign-sau-site-nou",
+  },
 ] as const satisfies readonly ({ id: string } & Record<Locale, string>)[];
 
 export type GuideId = (typeof guideSlugs)[number]["id"];
