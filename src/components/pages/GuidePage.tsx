@@ -169,8 +169,8 @@ export function GuidePage({ guide, locale }: { guide: Guide; locale: Locale }) {
 
       <section className="pb-20 md:pb-24">
         <Container>
-          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
-            <article className="max-w-[44rem] [&>*:first-child]:mt-0">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
+            <article className="min-w-0 max-w-[44rem] [&>*:first-child]:mt-0">
               {copy.blocks.map((block, i) => (
                 <Block key={i} block={block} locale={locale} />
               ))}
