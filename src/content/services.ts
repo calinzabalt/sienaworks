@@ -405,6 +405,7 @@ export const serviceList: ServiceDefinition[] = [
       limits: [
         "Writing, photography, hosting and ongoing support are agreed separately, when you need them.",
       ],
+      guide: "wordpress-without-page-builder",
       primaryCta: "Discuss Your Website Project",
     },
     ro: {
@@ -458,6 +459,7 @@ export const serviceList: ServiceDefinition[] = [
       limits: [
         "Textele, fotografiile, găzduirea și suportul continuu se stabilesc separat, când ai nevoie de ele.",
       ],
+      guide: "wordpress-without-page-builder",
       primaryCta: "Discută proiectul tău",
     },
   },

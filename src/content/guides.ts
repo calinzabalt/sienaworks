@@ -45,7 +45,7 @@ const guides: Guide[] = [
   {
     id: "business-website-cost",
     published: "2026-12-16",
-    updated: "2026-12-21",
+    updated: "2026-12-29",
     enquiry: "site",
     related: "businessSite",
     ro: {
@@ -146,7 +146,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "Un site scris în cod, cu puține module, ține jos costul mentenanței: sunt mai puține actualizări care pot strica ceva și mai puțin cod străin de urmărit.",
+          text: "Un site scris în cod, cu puține module, ține jos costul mentenanței: sunt mai puține actualizări care pot strica ceva și mai puțin cod străin de urmărit. Diferențele, cu bune și rele, sunt în ghidul [WordPress fără page builder](/ro/ghiduri/wordpress-fara-page-builder).",
         },
         { type: "h2", id: "preturi-sienaworks", text: "Cât costă la Sienaworks" },
         {
@@ -311,7 +311,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "A site written in code, with few plugins, keeps care costs down: there are fewer updates that can break something and less third-party code to keep an eye on.",
+          text: "A site written in code, with few plugins, keeps care costs down: there are fewer updates that can break something and less third-party code to keep an eye on. The trade-offs are in our guide to [WordPress without a page builder](/guides/wordpress-without-page-builder).",
         },
         { type: "h2", id: "sienaworks-prices", text: "What it costs at Sienaworks" },
         {
@@ -696,6 +696,351 @@ const guides: Guide[] = [
         title: "Want to see your site rebuilt?",
         text: "Send us the address of your current site. You get a prototype of the new home page within 1–2 working days, before any payment.",
         primary: "Discuss a redesign",
+        secondary: "Free health check",
+      },
+    },
+  },
+  {
+    id: "wordpress-without-page-builder",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    enquiry: "site",
+    related: "businessSite",
+    ro: {
+      title: "WordPress fără page builder: ce câștigi și ce pierzi",
+      seoTitle: "WordPress fără page builder: ce câștigi, ce pierzi",
+      seoDescription:
+        "Ce se schimbă la viteză, actualizări, costuri și editare când site-ul WordPress e scris în cod, fără Elementor. Și când un page builder e destul.",
+      lead:
+        "Ce se schimbă la viteză, actualizări, costuri și editare când site-ul e scris în cod, când un page builder e o alegere bună și cum verifici pe ce e făcut site-ul tău.",
+      blocks: [
+        {
+          type: "p",
+          text: "Dacă ai cerut oferte pentru un site WordPress, probabil ai auzit și „îl facem în Elementor”, și „îl scriem în cod”. Pentru vizitator, cele două pot arăta la fel în ziua lansării. Diferența se vede mai târziu: la viteza pe telefon, la actualizări, la prima modificare făcută de tine și la costurile de peste un an. Noi construim fără page builder, deci avem o preferință. De aceea găsești mai jos și ce pierzi, și situațiile în care un page builder e alegerea mai bună.",
+        },
+        { type: "h2", id: "raspunsul-scurt", text: "Răspunsul scurt" },
+        {
+          type: "ul",
+          items: [
+            "**Câștigi** pagini mai ușoare, mai puține module de actualizat, un design care nu se strică atunci când schimbi un text și niciun abonament pentru builder.",
+            "**Pierzi** libertatea de a muta singur orice element din pagină. Pentru o secțiune cu o așezare nouă ai nevoie de un programator.",
+            "**Merită** dacă site-ul îți aduce clienți și modifici mai ales texte, imagini și articole. **Nu merită** dacă vrei să construiești singur pagini noi în fiecare săptămână.",
+          ],
+        },
+        { type: "h2", id: "ce-este-un-page-builder", text: "Ce este un page builder" },
+        {
+          type: "p",
+          text: "Un page builder este un modul WordPress cu care așezi pagina vizual: tragi coloane, butoane și imagini cu mouse-ul, fără să scrii cod. Elementor, Divi și WPBakery sunt exemple cunoscute. Modulul ține minte așezarea și o transformă în pagină de fiecare dată când o cere cineva.",
+        },
+        {
+          type: "p",
+          text: "La un site fără page builder, așezarea este scrisă direct în tema site-ului. Tu lucrezi în editorul obișnuit WordPress, cel care vine cu platforma, și schimbi conținutul: texte, imagini, articole. Site-ul rămâne WordPress în ambele cazuri, cu același panou de administrare.",
+        },
+        { type: "h2", id: "comparatie", text: "Cod sau page builder, pe scurt" },
+        {
+          type: "table",
+          head: ["Ce compari", "Temă scrisă în cod", "Page builder"],
+          rows: [
+            ["Viteză", "Pagina încarcă doar ce folosește", "Pagina încarcă și codul builderului și al extensiilor lui"],
+            ["Actualizări", "WordPress și câteva module", "În plus, builderul, versiunea lui Pro și extensiile"],
+            ["Editare", "Schimbi texte și imagini, așezarea e protejată", "Schimbi orice, inclusiv ce nu voiai"],
+            ["Pagini cu așezare nouă", "Le face un programator", "Le poți face singur"],
+            ["Costul la început", "Mai mare decât o temă cumpărată", "De obicei mai mic"],
+            ["Costul în timp", "Fără licență de builder", "De obicei licență anuală pentru Pro și extensii"],
+          ],
+        },
+        { type: "h2", id: "viteza", text: "Viteza: de unde vine diferența" },
+        {
+          type: "p",
+          text: "Un page builder trebuie să fie pregătit pentru orice pagină posibilă, așa că vine cu cod pentru multe elemente. O temă scrisă pentru site-ul tău conține doar elementele lui. Mai puțin cod înseamnă mai puțin de descărcat și de prelucrat, iar asta se simte mai ales pe telefon.",
+        },
+        {
+          type: "p",
+          text: "Builderele au progresat aici. Elementor, de exemplu, are o funcție care [încarcă doar funcțiile de care are nevoie pagina](https://elementor.com/help/optimized-assets-loading). Un site făcut cu grijă în Elementor poate fi mai rapid decât unul scris prost în cod. Doar că rezultatul bun cere reglaje și disciplină, iar fiecare extensie adăugată trage înapoi.",
+        },
+        {
+          type: "p",
+          text: "Nu te lua după promisiuni, nici după ale noastre. Google publică [pragurile pentru o experiență bună](https://web.dev/articles/vitals), iar orice site poate fi măsurat gratuit în PageSpeed Insights:",
+        },
+        {
+          type: "ul",
+          items: [
+            "**LCP** (când apare elementul principal din pagină): cel mult 2,5 secunde.",
+            "**INP** (cât de repede răspunde pagina la o atingere): cel mult 200 de milisecunde.",
+            "**CLS** (cât „sare” pagina în timp ce se încarcă): cel mult 0,1.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Dacă ai deja un site care nu ajunge la aceste valori, nu înseamnă automat că trebuie refăcut. Uneori cauza sunt imaginile sau găzduirea, iar o [optimizare de viteză WordPress](route:performance), de la {price:performance}, e destul.",
+        },
+        { type: "h2", id: "actualizari", text: "Actualizări și securitate" },
+        {
+          type: "p",
+          text: "Fiecare modul instalat e cod scris de altcineva, pe care trebuie să-l ții la zi. Ghidul oficial WordPress recomandă [să actualizezi mereu modulele și să le ștergi pe cele nefolosite](https://developer.wordpress.org/advanced-administration/security/hardening/). Cu un page builder, lista crește: builderul, versiunea Pro și, de multe ori, extensii pentru formulare, galerii sau meniuri.",
+        },
+        {
+          type: "p",
+          text: "Problema nu e numărul în sine, ci legătura dintre ele. Dacă unul se actualizează și celălalt nu, o pagină se poate strica. O temă în cod nu te scapă de actualizări, pentru că WordPress și modulele rămase le cer în continuare. Lista e însă mai scurtă, iar un [plan de mentenanță WordPress](route:maintenance) are mai puține lucruri de verificat după fiecare actualizare.",
+        },
+        { type: "h2", id: "editare", text: "Cum modifici site-ul fără page builder" },
+        {
+          type: "p",
+          text: "Întrebarea firească e dacă mai poți schimba ceva singur. Da. La un site făcut de noi, împărțirea arată așa:",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Faci singur:** schimbi texte și imagini și publici articole noi, din editorul obișnuit WordPress.",
+            "**Rămâne protejat:** structura paginilor. Când schimbi un titlu, nu se mută coloana de lângă el.",
+            "**Ne ceri nouă sau altui programator:** o secțiune cu o așezare nouă, un tip nou de pagină, o funcție în plus.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Aici e și dezavantajul real. Dacă ai un om de marketing care face pagini de campanie de la zero, din mers, va simți lipsa builderului. Dacă actualizezi site-ul de câteva ori pe lună, probabil nu.",
+        },
+        { type: "h2", id: "costuri", text: "Costurile, la început și peste un an" },
+        {
+          type: "p",
+          text: "Un site pe o temă cumpărată, asamblat într-un page builder, se face mai repede și costă de obicei mai puțin la început. O temă scrisă în cod cere mai multă muncă. La noi, [un site de prezentare WordPress scris în cod](route:businessSite) pornește de la **{price:site}**, pentru până la 5 pagini.",
+        },
+        {
+          type: "p",
+          text: "După lansare, versiunile Pro ale builderelor se plătesc de regulă anual. Merită să știi ce se întâmplă dacă nu mai plătești. La Elementor Pro, [documentația oficială](https://elementor.com/help/what-happens-to-my-site-if-i-cancel-elementor-pro/) spune că nu mai poți actualiza versiunea Pro și că accesul la funcțiile ei poate fi limitat, iar partea gratuită merge mai departe. Tot acolo scrie că pot apărea probleme de compatibilitate dacă actualizezi doar versiunea gratuită.",
+        },
+        {
+          type: "p",
+          text: "Nu e un motiv să fugi de Elementor. E un cost de trecut în calcul de la început, lângă domeniu și găzduire. Pentru restul cheltuielilor, vezi ghidul [cât costă un site de prezentare](/ro/ghiduri/cat-costa-un-site-de-prezentare).",
+        },
+        { type: "h2", id: "cand-e-bun-un-page-builder", text: "Când un page builder e alegerea bună" },
+        {
+          type: "ul",
+          items: [
+            "Faci site-ul singur și nu vrei să înveți cod.",
+            "Testezi o idee și nu știi dacă site-ul va mai exista peste șase luni.",
+            "Ai în echipă pe cineva care construiește des pagini noi și știe să folosească builderul.",
+            "Ai deja un site în Elementor care se încarcă bine, e la zi și aduce clienți. Nu-l reface doar pentru că e în Elementor.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Dacă vrei să continui să editezi cu un page builder, nu suntem firma potrivită pentru acel proiect și ți-o spunem de la început.",
+        },
+        { type: "h2", id: "cum-verifici", text: "Cum verifici pe ce e făcut site-ul tău" },
+        {
+          type: "ol",
+          items: [
+            "Intră în panoul WordPress, la Module. Caută Elementor, Divi, WPBakery sau alt nume cu „builder”. Atenție: unele, precum Divi, pot fi instalate ca temă, deci uită-te și la Aspect → Teme.",
+            "Deschide o pagină pentru editare. Un buton de tipul „Editează cu Elementor” spune tot.",
+            "Nu ai acces la panou? Deschide site-ul pe calculator, apasă Ctrl+U și caută cuvântul „elementor” în codul paginii.",
+            "Rulează prima pagină în PageSpeed Insights și uită-te la rezultatul pentru mobil, nu doar la cel pentru desktop.",
+          ],
+        },
+        { type: "h2", id: "trecerea-la-cod", text: "Cum treci de la Elementor la cod" },
+        {
+          type: "p",
+          text: "Textele și imaginile se pot muta. Așezarea făcută în builder nu se convertește curat, așa că paginile se refac în tema nouă. Practic, e un [redesign de site WordPress](route:redesign), de la {price:redesign}: lucrăm pe o copie, păstrăm adresele unde se poate și punem redirecționări unde se schimbă, ca să nu pierzi pozițiile din Google.",
+        },
+        {
+          type: "p",
+          text: "Nu ești sigur că merită? Ghidul [redesign sau site nou](/ro/ghiduri/redesign-sau-site-nou) te ajută să alegi, inclusiv varianta în care doar repari ce nu merge.",
+        },
+        { type: "h2", id: "ce-intrebi", text: "Ce să întrebi înainte să semnezi" },
+        {
+          type: "ul",
+          items: [
+            "Folosiți un page builder? Care, și de ce ar fi potrivit pentru site-ul meu?",
+            "Ce licențe se plătesc anual și pe numele cui sunt?",
+            "Câte module va avea site-ul la lansare și la ce folosește fiecare?",
+            "Ce pot modifica singur și pentru ce va trebui să vă chem?",
+            "Ce scor PageSpeed pe mobil va avea site-ul și mi-l arătați la lansare?",
+            "Poate prelua alt programator site-ul, dacă nu mai lucrăm împreună?",
+          ],
+        },
+        {
+          type: "p",
+          text: "Ultima întrebare contează mai ales la site-urile în cod. O temă proprie trebuie scrisă curat, după regulile WordPress, ca s-o poată continua și altcineva. Întreabă asta pe oricine îți face site-ul, inclusiv pe noi.",
+        },
+        { type: "h2", id: "urmatorul-pas", text: "Următorul pas" },
+        {
+          type: "p",
+          text: "Ai deja un site? [Verificarea gratuită a site-ului](route:healthCheck) îți spune în scris cum stă la viteză, actualizări și securitate, în 24–48 de ore lucrătoare. Vrei unul nou? Vezi [prețurile pentru creare site WordPress](route:pricing) sau scrie-ne ce face afacerea ta: primești prototipul primei pagini înainte să plătești ceva.",
+        },
+      ],
+      cta: {
+        title: "Vrei un site WordPress fără page builder?",
+        text: "Spune-ne ce face afacerea și ce pagini îți trebuie. Primești prototipul primei pagini în 1–2 zile lucrătoare, înainte de orice plată.",
+        primary: "Cere un prototip",
+        secondary: "Verificare gratuită",
+      },
+    },
+    en: {
+      title: "WordPress without a page builder: what you gain and lose",
+      seoTitle: "WordPress Without a Page Builder: Pros and Cons",
+      seoDescription:
+        "What changes in speed, updates, cost and editing when a WordPress site is written in code, without Elementor. And when a page builder is enough.",
+      lead:
+        "What changes in speed, updates, cost and editing when a site is written in code, when a page builder is a good choice, and how to check what your own site is built with.",
+      blocks: [
+        {
+          type: "p",
+          text: "If you've asked for quotes for a WordPress site, you have probably heard both \"we'll build it in Elementor\" and \"we'll write it in code\". To a visitor, the two can look the same on launch day. The difference shows later: in speed on a phone, in updates, in the first change you make yourself and in the costs a year on. We build without a page builder, so we have a preference. That is why this guide also covers what you lose, and when a page builder is the better choice.",
+        },
+        { type: "h2", id: "short-answer", text: "The short answer" },
+        {
+          type: "ul",
+          items: [
+            "**You gain** lighter pages, fewer plugins to update, a design that doesn't break when you change a sentence, and no builder subscription.",
+            "**You lose** the freedom to move anything on the page yourself. A section with a new layout needs a developer.",
+            "**It's worth it** if the site brings you clients and you mostly change text, images and posts. **It isn't** if you want to build new pages yourself every week.",
+          ],
+        },
+        { type: "h2", id: "what-is-a-page-builder", text: "What a page builder is" },
+        {
+          type: "p",
+          text: "A page builder is a WordPress plugin for laying out pages visually: you drag columns, buttons and images with the mouse, without writing code. Elementor, Divi and WPBakery are well-known examples. The plugin stores the layout and turns it into a page whenever someone asks for it.",
+        },
+        {
+          type: "p",
+          text: "On a site without a page builder, the layout is written directly into the site's theme. You work in the regular WordPress editor, the one that comes with the platform, and change the content: text, images, posts. It is still WordPress in both cases, with the same admin panel.",
+        },
+        { type: "h2", id: "comparison", text: "Code or page builder, side by side" },
+        {
+          type: "table",
+          head: ["Compared", "Theme written in code", "Page builder"],
+          rows: [
+            ["Speed", "The page loads only what it uses", "The page also loads the code of the builder and its add-ons"],
+            ["Updates", "WordPress and a few plugins", "Also the builder, its Pro version and the add-ons"],
+            ["Editing", "You change text and images, the layout is protected", "You can change anything, including what you didn't mean to"],
+            ["Pages with a new layout", "A developer makes them", "You can make them yourself"],
+            ["Cost up front", "Higher than a bought theme", "Usually lower"],
+            ["Cost over time", "No builder licence", "Usually a yearly licence for Pro and add-ons"],
+          ],
+        },
+        { type: "h2", id: "speed", text: "Speed: where the difference comes from" },
+        {
+          type: "p",
+          text: "A page builder has to be ready for any possible page, so it comes with code for many elements. A theme written for your site holds only the elements your site has. Less code means less to download and process, and you notice that most on a phone.",
+        },
+        {
+          type: "p",
+          text: "Builders have improved here. Elementor, for example, has a feature that [loads only the functions a page needs](https://elementor.com/help/optimized-assets-loading). A carefully made Elementor site can be faster than a badly coded one. But a good result takes tuning and discipline, and every add-on pulls the other way.",
+        },
+        {
+          type: "p",
+          text: "Don't go by promises, ours included. Google publishes [the thresholds for a good experience](https://web.dev/articles/vitals), and anyone can measure a site for free in PageSpeed Insights:",
+        },
+        {
+          type: "ul",
+          items: [
+            "**LCP** (when the main element of the page appears): 2.5 seconds or less.",
+            "**INP** (how quickly the page responds to a tap): 200 milliseconds or less.",
+            "**CLS** (how much the page jumps while loading): 0.1 or less.",
+          ],
+        },
+        {
+          type: "p",
+          text: "If your current site misses these values, that doesn't automatically mean it has to be rebuilt. Sometimes the cause is the images or the hosting, and [WordPress speed optimisation](route:performance), from {price:performance}, is enough.",
+        },
+        { type: "h2", id: "updates", text: "Updates and security" },
+        {
+          type: "p",
+          text: "Every plugin you install is code written by someone else that has to be kept current. The official WordPress guide recommends [keeping plugins updated and deleting the ones you don't use](https://developer.wordpress.org/advanced-administration/security/hardening/). With a page builder the list grows: the builder, its Pro version and often add-ons for forms, galleries or menus.",
+        },
+        {
+          type: "p",
+          text: "The number itself isn't the problem; the links between them are. If one updates and another doesn't, a page can break. A theme in code doesn't free you from updates, because WordPress and the remaining plugins still need them. But the list is shorter, and a [WordPress care plan](route:maintenance) has fewer things to check after each update.",
+        },
+        { type: "h2", id: "editing", text: "How you edit a site without a page builder" },
+        {
+          type: "p",
+          text: "The natural question is whether you will be able to change anything yourself. Yes. On a site we build, the split looks like this:",
+        },
+        {
+          type: "ul",
+          items: [
+            "**You do it yourself:** change text and images and publish new posts, in the regular WordPress editor.",
+            "**Stays protected:** the structure of the pages. When you change a heading, the column next to it doesn't move.",
+            "**You ask us or another developer:** a section with a new layout, a new type of page, an extra feature.",
+          ],
+        },
+        {
+          type: "p",
+          text: "This is also the real drawback. If you have a marketing person who builds campaign pages from scratch as they go, they will miss the builder. If you update the site a few times a month, you probably won't.",
+        },
+        { type: "h2", id: "costs", text: "Costs, up front and a year later" },
+        {
+          type: "p",
+          text: "A site on a bought theme, put together in a page builder, is quicker to make and usually costs less up front. A theme written in code takes more work. With us, [a WordPress business website written in code](route:businessSite) starts at **{price:site}**, for up to 5 pages.",
+        },
+        {
+          type: "p",
+          text: "After launch, the Pro versions of page builders are usually paid yearly. It helps to know what happens if you stop paying. For Elementor Pro, the [official documentation](https://elementor.com/help/what-happens-to-my-site-if-i-cancel-elementor-pro/) says you can no longer update the Pro version and may have only limited access to its features, while the free part keeps working. It also says that updating only the free version can cause compatibility problems.",
+        },
+        {
+          type: "p",
+          text: "That's no reason to run from Elementor. It is a cost to plan for from the start, next to the domain and hosting. For the other expenses, see our guide on [how much a business website costs](/guides/business-website-cost).",
+        },
+        { type: "h2", id: "when-a-builder-is-right", text: "When a page builder is the right choice" },
+        {
+          type: "ul",
+          items: [
+            "You're building the site yourself and don't want to learn code.",
+            "You're testing an idea and don't know whether the site will still exist in six months.",
+            "Someone on your team often builds new pages and knows how to use the builder.",
+            "You already have an Elementor site that loads well, is up to date and brings in clients. Don't rebuild it just because it's in Elementor.",
+          ],
+        },
+        {
+          type: "p",
+          text: "If you want to keep editing with a page builder, we are not the right company for that project, and we'll say so from the start.",
+        },
+        { type: "h2", id: "how-to-check", text: "How to check what your site is built with" },
+        {
+          type: "ol",
+          items: [
+            "In the WordPress admin, open Plugins. Look for Elementor, Divi, WPBakery or another name with \"builder\" in it. Some, like Divi, can be installed as a theme, so check Appearance → Themes too.",
+            "Open a page for editing. A button like \"Edit with Elementor\" tells you everything.",
+            "No admin access? Open the site on a computer, press Ctrl+U and search the page code for the word \"elementor\".",
+            "Run the home page through PageSpeed Insights and look at the mobile result, not just the desktop one.",
+          ],
+        },
+        { type: "h2", id: "moving-to-code", text: "Moving from Elementor to code" },
+        {
+          type: "p",
+          text: "Text and images can be moved. A layout made in a builder doesn't convert cleanly, so the pages are rebuilt in the new theme. In practice it is a [WordPress website redesign](route:redesign), from {price:redesign}: we work on a copy, keep page addresses where possible and add redirects where they change, so you don't lose your Google rankings.",
+        },
+        {
+          type: "p",
+          text: "Not sure it's worth it? Our guide on [a website redesign or a new website](/guides/website-redesign-or-new-website) helps you choose, including the option of just fixing what doesn't work.",
+        },
+        { type: "h2", id: "what-to-ask", text: "What to ask before you sign" },
+        {
+          type: "ul",
+          items: [
+            "Do you use a page builder? Which one, and why does it suit my site?",
+            "Which licences are paid yearly, and whose name are they in?",
+            "How many plugins will the site have at launch, and what is each one for?",
+            "What can I change myself, and what will I need you for?",
+            "What mobile PageSpeed score will the site have, and will you show it to me at launch?",
+            "Can another developer take the site over if we stop working together?",
+          ],
+        },
+        {
+          type: "p",
+          text: "The last question matters most for sites written in code. A custom theme has to be written cleanly, following WordPress conventions, so someone else can carry on with it. Ask this of anyone who builds your site, us included.",
+        },
+        { type: "h2", id: "next-step", text: "Next step" },
+        {
+          type: "p",
+          text: "Already have a site? The [free website health check](route:healthCheck) tells you in writing how it does on speed, updates and security, within 24–48 working hours. Want a new one? See our [WordPress website prices](route:pricing), or tell us what your business does: you get a prototype of the home page before you pay anything.",
+        },
+      ],
+      cta: {
+        title: "Want a WordPress site without a page builder?",
+        text: "Tell us what the business does and which pages you need. You get a prototype of the home page within 1–2 working days, before any payment.",
+        primary: "Ask for a prototype",
         secondary: "Free health check",
       },
     },

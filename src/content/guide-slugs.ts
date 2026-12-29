@@ -15,6 +15,11 @@ export const guideSlugs = [
     en: "website-redesign-or-new-website",
     ro: "redesign-sau-site-nou",
   },
+  {
+    id: "wordpress-without-page-builder",
+    en: "wordpress-without-page-builder",
+    ro: "wordpress-fara-page-builder",
+  },
 ] as const satisfies readonly ({ id: string } & Record<Locale, string>)[];
 
 export type GuideId = (typeof guideSlugs)[number]["id"];
