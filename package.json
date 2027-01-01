@@ -10,8 +10,8 @@
     "test": "node --import ./test/register.mjs --test src/content/routes.test.ts src/content/pricing.test.ts src/content/guides.test.ts src/lib/enquiry.test.ts src/lib/url-safety.test.ts"
   },
   "dependencies": {
-    "next": "16.3.3",
-    "nodemailer": "^10.0.1",
+    "next": "16.5.3",
+    "nodemailer": "^10.6.11",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -21,7 +21,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.3",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
