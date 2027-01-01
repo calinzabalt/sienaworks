@@ -45,7 +45,7 @@ const labels = {
     similar: {
       businessSite: {
         title: "Want a similar website?",
-        text: "A business website starts from 790 EUR, written in code with no page builder. You see a prototype before you pay.",
+        text: "A business website starts from 790 EUR and is made for your business. You see a prototype before you pay.",
         cta: "See the business website offer",
       },
       custom: {
@@ -86,7 +86,7 @@ const labels = {
     similar: {
       businessSite: {
         title: "Vrei un site similar?",
-        text: "Un site de prezentare pornește de la 3.900 lei, scris în cod, fără page builder. Vezi prototipul înainte să plătești.",
+        text: "Un site de prezentare pornește de la 3.900 lei și e făcut special pentru firma ta. Vezi prototipul înainte să plătești.",
         cta: "Vezi oferta pentru site de prezentare",
       },
       custom: {

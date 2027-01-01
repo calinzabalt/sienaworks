@@ -7,13 +7,13 @@ const meta: Record<RouteId, Record<Locale, PageMeta>> = {
     en: {
       title: "Sienaworks | WordPress Websites, Redesigns & Care",
       description:
-        "New WordPress websites, redesigns and WooCommerce stores written in code, plus fixes, speed work and monthly care for businesses that depend on their site.",
+        "New WordPress websites, redesigns and WooCommerce stores, plus fixes, speed work and monthly care for businesses that depend on their site.",
       absolute: true,
     },
     ro: {
       title: "Sienaworks | Creare site, redesign și mentenanță WordPress",
       description:
-        "Creare site de prezentare, redesign și magazin online pe WordPress scris în cod, plus reparații, viteză și mentenanță pentru afaceri care depind de site.",
+        "Creare site de prezentare, redesign și magazin online pe WordPress, plus reparații, viteză și mentenanță pentru afaceri care depind de site.",
       absolute: true,
     },
   },
@@ -57,48 +57,48 @@ const meta: Record<RouteId, Record<Locale, PageMeta>> = {
     en: {
       title: "WordPress Websites for Businesses",
       description:
-        "Business websites, redesigns and WooCommerce stores, written in code with no page builder. Prices from 790 EUR, with a prototype before you pay.",
+        "Business websites, redesigns and WooCommerce stores, made for your business. Prices from 790 EUR, with a prototype before you pay.",
     },
     ro: {
       title: "Creare site web pentru firme, pe WordPress",
       description:
-        "Site de prezentare, redesign și magazin online, pe WordPress scris în cod, fără page builder. De la 3.900 lei, cu prototip înainte de avans.",
+        "Site de prezentare, redesign și magazin online pe WordPress, făcute special pentru firma ta. De la 3.900 lei, cu prototip înainte de avans.",
     },
   },
   businessSite: {
     en: {
       title: "Business Website on WordPress, from 790 EUR",
       description:
-        "A WordPress business website written in code, with no page builder. See the prototype before you pay the 50% deposit. From 790 EUR.",
+        "A WordPress website made for your business, fast and easy to edit. See the prototype before you pay the 50% deposit. From 790 EUR.",
     },
     ro: {
       title: "Creare site de prezentare WordPress, de la 3.900 lei",
       description:
-        "Site de prezentare pe WordPress, scris în cod, fără page builder. Vezi prototipul înainte să plătești avansul de 50%. De la 3.900 lei.",
+        "Site de prezentare pe WordPress, făcut special pentru firma ta. Vezi prototipul înainte să plătești avansul de 50%. De la 3.900 lei.",
     },
   },
   redesign: {
     en: {
       title: "WordPress Website Redesign, from 990 EUR",
       description:
-        "A redesign that keeps your content and Google rankings: new design, clean code, faster pages. Prototype first, then a 50% deposit. From 990 EUR.",
+        "A redesign that keeps your content and Google rankings: new design, faster pages. Prototype first, then a 50% deposit. From 990 EUR.",
     },
     ro: {
       title: "Redesign site WordPress, de la 4.900 lei",
       description:
-        "Redesign care păstrează conținutul și pozițiile din Google: design nou, cod curat, pagini rapide. Prototip întâi, apoi avans 50%. De la 4.900 lei.",
+        "Redesign care păstrează conținutul și pozițiile din Google: design nou, pagini rapide. Prototip întâi, apoi avans 50%. De la 4.900 lei.",
     },
   },
   store: {
     en: {
       title: "WooCommerce Store Development, from 1,790 EUR",
       description:
-        "A WooCommerce online store with payments, shipping and legal pages, built in code with no page builder. Prototype before the deposit. From 1,790 EUR.",
+        "A WooCommerce online store with payments, shipping and legal pages, made for your business. Prototype before the deposit. From 1,790 EUR.",
     },
     ro: {
       title: "Creare magazin online WooCommerce, de la 8.900 lei",
       description:
-        "Magazin online WooCommerce cu plăți, curierat, facturare și pagini legale, în cod, fără page builder. Prototip înainte de avans. De la 8.900 lei.",
+        "Magazin online WooCommerce cu plăți, curierat, facturare și pagini legale, făcut special pentru firma ta. Prototip înainte de avans. De la 8.900 lei.",
     },
   },
   custom: {

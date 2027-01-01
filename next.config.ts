@@ -34,6 +34,17 @@ const nextConfig: NextConfig = {
       { source: "/work/montare-panouri", destination: "/case-studies/montarepanouri", permanent: true },
       { source: "/work/simplevids-ai", destination: "/case-studies/simplevids", permanent: true },
       { source: "/work/:slug", destination: "/case-studies", permanent: true },
+      // The guide "WordPress without a page builder" was rewritten under a new address.
+      {
+        source: "/guides/wordpress-without-page-builder",
+        destination: "/guides/wordpress-site-broken-after-update",
+        permanent: true,
+      },
+      {
+        source: "/ro/ghiduri/wordpress-fara-page-builder",
+        destination: "/ro/ghiduri/site-wordpress-stricat-dupa-actualizare",
+        permanent: true,
+      },
       { source: "/agency-partners", destination: "/about", permanent: true },
       { source: "/services", destination: "/", permanent: true },
       {

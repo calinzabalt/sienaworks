@@ -16,9 +16,9 @@ export const guideSlugs = [
     ro: "redesign-sau-site-nou",
   },
   {
-    id: "wordpress-without-page-builder",
-    en: "wordpress-without-page-builder",
-    ro: "wordpress-fara-page-builder",
+    id: "wordpress-breaks-after-updates",
+    en: "wordpress-site-broken-after-update",
+    ro: "site-wordpress-stricat-dupa-actualizare",
   },
 ] as const satisfies readonly ({ id: string } & Record<Locale, string>)[];
 

@@ -76,7 +76,7 @@ function Block({ block, locale }: { block: GuideBlock; locale: Locale }) {
     case "table":
       return (
         <div className="mt-6 overflow-x-auto rounded-[1.25rem] border border-line bg-surface">
-          <table className="w-full min-w-[520px] border-collapse text-left text-[0.95rem]">
+          <table className={`w-full border-collapse text-left text-[0.95rem] ${block.head.length > 2 ? "min-w-[520px]" : ""}`}>
             <thead>
               <tr className="border-b border-line">
                 {block.head.map((cell) => (

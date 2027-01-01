@@ -254,7 +254,7 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
       {
         question: "Can I edit the site myself?",
         answer:
-          "Yes. Text, images and new posts are edited in the standard WordPress editor. The layout is protected in the code, so an edit can't break the design. We show you how it works at launch.",
+          "Yes. Text, images and new posts are edited in the standard WordPress editor. The layout is protected, so an edit can't break the design. We show you how it works at launch.",
       },
       {
         question: "Who writes the text?",
@@ -291,7 +291,7 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
       {
         question: "Pot modifica singur site-ul?",
         answer:
-          "Da. Textele, imaginile și articolele noi se editează din editorul obișnuit WordPress. Structura paginilor este protejată în cod, așa că o modificare nu strică designul. La lansare îți arătăm cum se lucrează.",
+          "Da. Textele, imaginile și articolele noi se editează din editorul obișnuit WordPress. Aspectul paginilor este protejat, așa că o modificare nu strică designul. La lansare îți arătăm cum se lucrează.",
       },
       {
         question: "Cine scrie textele?",
@@ -333,9 +333,9 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
           "Yes. We work on a separate copy. The live site stays unchanged until you approve the new version.",
       },
       {
-        question: "My site is built with Elementor or another page builder. Can you keep it?",
+        question: "Can I edit the site myself after the redesign?",
         answer:
-          "We rebuild it in code, without a page builder. The site gets lighter, faster and easier to maintain. If you want to keep editing it in a page builder, we are not the right fit for that project.",
+          "Yes. You change text and images and publish new posts in the standard WordPress editor, and the layout stays in place. The way you edit may be different from today. If you want to keep your current way of editing, tell us at the start and we'll say in the written offer whether that is possible.",
       },
       {
         question: "How does payment work?",
@@ -365,9 +365,9 @@ const faqs: Partial<Record<RouteId, Record<Locale, FaqItem[]>>> = {
           "Da. Lucrăm pe o copie separată. Site-ul live rămâne neschimbat până aprobi noua versiune.",
       },
       {
-        question: "Site-ul meu e făcut cu Elementor sau alt page builder. Îl puteți păstra?",
+        question: "Pot modifica singur site-ul după redesign?",
         answer:
-          "Îl refacem în cod, fără page builder. Site-ul devine mai ușor, mai rapid și mai simplu de întreținut. Dacă vrei să-l editezi în continuare cu un page builder, nu suntem potriviți pentru acel proiect.",
+          "Da. Schimbi texte și imagini și publici articole noi din editorul obișnuit WordPress, iar aspectul paginilor rămâne la locul lui. Felul în care modifici site-ul poate fi diferit de cel de acum. Dacă vrei să-l păstrezi pe cel actual, spune-ne de la început și îți scriem în ofertă dacă se poate.",
       },
       {
         question: "Cum se face plata?",

@@ -4,8 +4,8 @@ import type { FaqItem } from "@/content/faq";
 import type { Locale } from "@/content/types";
 
 const organizationDescription: Record<Locale, string> = {
-  en: "WordPress websites, redesigns and WooCommerce stores written in code, plus repairs, speed work, maintenance and custom development.",
-  ro: "Creare site de prezentare, redesign și magazin online pe WordPress scris în cod, plus reparații, viteză, mentenanță și dezvoltare personalizată.",
+  en: "WordPress websites, redesigns and WooCommerce stores, plus repairs, speed work, maintenance and custom development.",
+  ro: "Creare site de prezentare, redesign și magazin online pe WordPress, plus reparații, viteză, mentenanță și dezvoltare personalizată.",
 };
 
 export function organizationJsonLd(locale: Locale) {

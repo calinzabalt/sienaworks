@@ -13,14 +13,14 @@ import { guideById, guideSlug } from "@/content/guides";
 import { metaFor } from "@/content/meta";
 import { planFor, shortPrice } from "@/content/pricing";
 import { guidePath, pathFor } from "@/content/routes";
-import { serviceCopy, type CompareRow, type ServiceId, type ServiceOffer } from "@/content/services";
+import { serviceCopy, type ServiceId, type ServiceOffer } from "@/content/services";
 import type { Locale } from "@/content/types";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { keepHyphens } from "@/lib/text";
 
 const labels = {
-  en: { includes: "Scope", deliverables: "Deliverables", process: "Process", limits: "Good to know", price: "Price", first: "First step", firstValue: "Free health check", reply: "Reply", replyValue: "In writing, 24–48 working hours", items: "items", steps: "steps", offers: "Projects", related: "Related", compare: "Code vs builder", options: "options", guide: "Guide" },
-  ro: { includes: "Ce include", deliverables: "Ce primești", process: "Proces", limits: "Bine de știut", price: "Preț", first: "Primul pas", firstValue: "Verificare gratuită", reply: "Răspuns", replyValue: "Scris, în 24–48 de ore lucrătoare", items: "puncte", steps: "pași", offers: "Proiecte", related: "Înrudite", compare: "Cod vs builder", options: "opțiuni", guide: "Ghid" },
+  en: { includes: "Scope", deliverables: "Deliverables", process: "Process", limits: "Good to know", price: "Price", first: "First step", firstValue: "Free health check", reply: "Reply", replyValue: "In writing, 24–48 working hours", items: "items", steps: "steps", offers: "Projects", related: "Related", why: "Why this way", options: "options", guide: "Guide" },
+  ro: { includes: "Ce include", deliverables: "Ce primești", process: "Proces", limits: "Bine de știut", price: "Preț", first: "Primul pas", firstValue: "Verificare gratuită", reply: "Răspuns", replyValue: "Scris, în 24–48 de ore lucrătoare", items: "puncte", steps: "pași", offers: "Proiecte", related: "Înrudite", why: "De ce așa", options: "opțiuni", guide: "Ghid" },
 } as const;
 
 function OfferCards({ offers, locale, label }: { offers: ServiceOffer[]; locale: Locale; label: string }) {
@@ -45,60 +45,19 @@ function OfferCards({ offers, locale, label }: { offers: ServiceOffer[]; locale:
   );
 }
 
-function CompareTable({ heads, rows }: { heads: CompareRow; rows: CompareRow[] }) {
+function ReasonList({ items }: { items: { title: string; text: string }[] }) {
   return (
-    <>
-      {/* Phones: one card per topic, both answers stacked. */}
-      <div className="mt-10 grid gap-3 md:hidden">
-        {rows.map((row) => (
-          <div key={row.topic} className="rounded-[1.25rem] border border-line bg-surface p-5">
-            <h3 className="m-0 text-[1.05rem] font-semibold">{row.topic}</h3>
-            <p className="m-0 mt-3 text-[0.95rem] text-ink-soft">
-              <span className="mono block text-[11px] tracking-[0.1em] text-accent-hover">{heads.code}</span>
-              {row.code}
-            </p>
-            <p className="m-0 mt-3 text-[0.95rem] text-muted">
-              <span className="mono block text-[11px] tracking-[0.1em] text-soft">{heads.builder}</span>
-              {row.builder}
-            </p>
-          </div>
-        ))}
-      </div>
-      <CompareGrid heads={heads} rows={rows} />
-    </>
-  );
-}
-
-function CompareGrid({ heads, rows }: { heads: CompareRow; rows: CompareRow[] }) {
-  return (
-    <div className="mt-12 hidden overflow-hidden rounded-[1.25rem] border border-line bg-surface md:block">
-      <table className="w-full border-collapse text-left text-[0.95rem]">
-        <thead>
-          <tr className="border-b border-line">
-            <th scope="col" className="w-[22%] p-5">
-              <span className="sr-only">{heads.topic}</span>
-            </th>
-            <th scope="col" className="p-5 font-semibold text-accent-hover">
-              {heads.code}
-            </th>
-            <th scope="col" className="p-5 font-semibold text-muted">
-              {heads.builder}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.topic} className="border-b border-line last:border-b-0 align-top">
-              <th scope="row" className="p-5 font-semibold">
-                {row.topic}
-              </th>
-              <td className="p-5 text-ink-soft">{row.code}</td>
-              <td className="p-5 text-muted">{row.builder}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <dl className="m-0 mt-10 overflow-hidden rounded-[1.25rem] border border-line bg-surface md:mt-12">
+      {items.map((item) => (
+        <div
+          key={item.title}
+          className="grid gap-1.5 border-b border-line p-5 last:border-b-0 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8 md:px-7"
+        >
+          <dt className="font-semibold">{keepHyphens(item.title)}</dt>
+          <dd className="m-0 text-[0.97rem] text-ink-soft">{item.text}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -247,11 +206,11 @@ export function ServicePageView({ locale, id }: { locale: Locale; id: ServiceId 
         </section>
       ) : null}
 
-      {copy.compare && copy.compareHeads && copy.compareTitle ? (
+      {copy.why && copy.whyTitle ? (
         <Section className="bg-bg-2">
-          <SecHead index={next()} label={t.compare} note={count(copy.compare.length, t.items)} />
-          <h2 className="h-sec max-w-3xl">{keepHyphens(copy.compareTitle)}</h2>
-          <CompareTable heads={copy.compareHeads} rows={copy.compare} />
+          <SecHead index={next()} label={t.why} note={count(copy.why.length, t.items)} />
+          <h2 className="h-sec max-w-3xl">{keepHyphens(copy.whyTitle)}</h2>
+          <ReasonList items={copy.why} />
         </Section>
       ) : null}
 

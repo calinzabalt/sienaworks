@@ -46,12 +46,12 @@ export const pricingPlans: PricingPlan[] = [
     details: "businessSite",
     en: {
       name: "Business Website",
-      purpose: "A WordPress site written in code, with no page builder. You see a prototype before you pay.",
+      purpose: "A WordPress site made for your business, fast and easy to edit. You see a prototype before you pay.",
       cta: "Ask for a prototype",
     },
     ro: {
       name: "Site de prezentare",
-      purpose: "Site WordPress scris în cod, fără page builder. Vezi prototipul înainte să plătești.",
+      purpose: "Site WordPress făcut special pentru firma ta, rapid și ușor de modificat. Vezi prototipul înainte să plătești.",
       cta: "Cere un prototip",
     },
   },

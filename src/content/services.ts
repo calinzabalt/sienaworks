@@ -14,8 +14,6 @@ export type ServiceId =
 
 type Block = { title: string; text: string };
 
-export type CompareRow = { topic: string; code: string; builder: string };
-
 export type ServiceOffer = { routeId: RouteId; title: string; text: string };
 
 export type ServiceCopy = {
@@ -28,9 +26,9 @@ export type ServiceCopy = {
   offersTitle?: string;
   offers?: ServiceOffer[];
   offersFirst?: boolean;
-  compareTitle?: string;
-  compareHeads?: CompareRow;
-  compare?: CompareRow[];
+  /** Short list of reasons, before the related offers. */
+  whyTitle?: string;
+  why?: Block[];
   includesTitle: string;
   includes: Block[];
   deliverablesTitle?: string;
@@ -54,74 +52,32 @@ export type ServiceDefinition = {
   ro: ServiceCopy;
 };
 
-const compareCopy = {
+const madeForYouCopy: Record<Locale, { title: string; items: Block[] }> = {
   en: {
-    title: "Why we write the site in code, not with a page builder",
-    heads: { topic: "", code: "Code written for the site", builder: "Page builder (Elementor and similar)" },
-    rows: [
-      {
-        topic: "Speed",
-        code: "Each page loads only what it uses.",
-        builder: "Loads styles and scripts for many elements the page never uses.",
-      },
-      {
-        topic: "Updates",
-        code: "Few plugins, so few conflicts when WordPress updates.",
-        builder: "The builder and its add-ons update separately and can break pages.",
-      },
-      {
-        topic: "Security",
-        code: "Less third-party code to keep an eye on.",
-        builder: "More plugins mean more places to check and patch.",
-      },
-      {
-        topic: "Editing",
-        code: "You edit text and images; the design stays protected.",
-        builder: "You can move anything, which also makes the layout easy to break.",
-      },
-      {
-        topic: "Cost over time",
-        code: "No yearly builder licence.",
-        builder: "Pro versions and add-ons usually need yearly licences.",
-      },
+    title: "Why have a site made for your business",
+    items: [
+      { title: "It loads fast", text: "Each page loads only what it uses. You notice it most on a phone." },
+      { title: "It is less likely to break", text: "The site has few plugins, so an update is less likely to break something." },
+      { title: "Less to keep secure", text: "Fewer plugins also mean fewer places to check and update." },
+      { title: "You change text and photos yourself", text: "The layout stays in place when you edit something." },
+      { title: "No yearly fee for the design", text: "The design is made for you, so there is no template licence to renew." },
     ],
   },
   ro: {
-    title: "De ce scriem site-ul în cod, nu cu un page builder",
-    heads: { topic: "", code: "Cod scris pentru site", builder: "Page builder (Elementor și altele)" },
-    rows: [
-      {
-        topic: "Viteză",
-        code: "Fiecare pagină încarcă doar ce folosește.",
-        builder: "Încarcă stiluri și scripturi pentru multe elemente pe care pagina nu le folosește.",
-      },
-      {
-        topic: "Actualizări",
-        code: "Puține module, deci puține conflicte la actualizarea WordPress.",
-        builder: "Builderul și extensiile lui se actualizează separat și pot strica pagini.",
-      },
-      {
-        topic: "Securitate",
-        code: "Mai puțin cod terț de urmărit.",
-        builder: "Mai multe module înseamnă mai multe locuri de verificat și de actualizat.",
-      },
-      {
-        topic: "Editare",
-        code: "Editezi texte și imagini; designul rămâne protejat.",
-        builder: "Poți muta orice, așa că e ușor să strici și aspectul.",
-      },
-      {
-        topic: "Costuri în timp",
-        code: "Fără licență anuală pentru builder.",
-        builder: "Versiunile Pro și extensiile cer de obicei licențe anuale.",
-      },
+    title: "De ce un site făcut special pentru firma ta",
+    items: [
+      { title: "Se încarcă repede", text: "Fiecare pagină încarcă doar ce folosește. Se simte mai ales pe telefon." },
+      { title: "Se strică mai greu", text: "Site-ul are puține module, deci o actualizare are mai puține șanse să strice ceva." },
+      { title: "E mai ușor de ținut în siguranță", text: "Mai puține module înseamnă și mai puține locuri de verificat și de actualizat." },
+      { title: "Schimbi singur texte și poze", text: "Aspectul paginii rămâne la locul lui când modifici ceva." },
+      { title: "Nu plătești anual pentru design", text: "Designul e făcut pentru tine, deci nu ai o licență de șablon de reînnoit." },
     ],
   },
-} as const;
+};
 
-function compareFor(locale: Locale) {
-  const copy = compareCopy[locale];
-  return { compareTitle: copy.title, compareHeads: copy.heads, compare: [...copy.rows] };
+function madeForYou(locale: Locale) {
+  const copy = madeForYouCopy[locale];
+  return { whyTitle: copy.title, why: copy.items };
 }
 
 export const serviceList: ServiceDefinition[] = [
@@ -358,7 +314,7 @@ export const serviceList: ServiceDefinition[] = [
       eyebrow: "Website development",
       h1: "WordPress websites for businesses.",
       intro:
-        "Business websites, redesigns and WooCommerce stores, written in code with no page builder, so they stay fast and easy to maintain. You see a prototype before you pay anything.",
+        "Business websites, redesigns and WooCommerce stores, made for your business, fast and easy to edit. You see a prototype before you pay anything.",
       firstStep: "Prototype before the deposit",
       offersFirst: true,
       offersTitle: "Choose the project",
@@ -371,7 +327,7 @@ export const serviceList: ServiceDefinition[] = [
         {
           routeId: "redesign",
           title: "Website redesign",
-          text: "A new design and clean code for an existing site, keeping its content and Google rankings.",
+          text: "A new design and faster pages for an existing site, keeping its content and Google rankings.",
         },
         {
           routeId: "store",
@@ -405,14 +361,14 @@ export const serviceList: ServiceDefinition[] = [
       limits: [
         "Writing, photography, hosting and ongoing support are agreed separately, when you need them.",
       ],
-      guide: "wordpress-without-page-builder",
+      guide: "wordpress-breaks-after-updates",
       primaryCta: "Discuss Your Website Project",
     },
     ro: {
       eyebrow: "Dezvoltare web",
       h1: "Creare site-uri web pentru firme.",
       intro:
-        "Site de prezentare, redesign sau magazin online, pe WordPress scris în cod, fără page builder, ca să rămână rapid și ușor de întreținut. Vezi un prototip înainte să plătești ceva.",
+        "Site de prezentare, redesign sau magazin online, pe WordPress, făcut special pentru firma ta, rapid și ușor de modificat. Vezi un prototip înainte să plătești ceva.",
       firstStep: "Prototip înainte de avans",
       offersFirst: true,
       offersTitle: "Alege proiectul",
@@ -425,7 +381,7 @@ export const serviceList: ServiceDefinition[] = [
         {
           routeId: "redesign",
           title: "Redesign site",
-          text: "Design nou și cod curat pentru un site existent, cu conținutul și pozițiile din Google păstrate.",
+          text: "Design nou și pagini mai rapide pentru un site existent, cu conținutul și pozițiile din Google păstrate.",
         },
         {
           routeId: "store",
@@ -459,7 +415,7 @@ export const serviceList: ServiceDefinition[] = [
       limits: [
         "Textele, fotografiile, găzduirea și suportul continuu se stabilesc separat, când ai nevoie de ele.",
       ],
-      guide: "wordpress-without-page-builder",
+      guide: "wordpress-breaks-after-updates",
       primaryCta: "Discută proiectul tău",
     },
   },
@@ -471,13 +427,13 @@ export const serviceList: ServiceDefinition[] = [
       eyebrow: "Business website",
       h1: "A WordPress business website, from 790 EUR.",
       intro:
-        "A fast site, written in code with no page builder, that explains clearly what you do and brings in enquiries. You see the prototype of the home page before you pay the deposit.",
+        "A fast site, made for your business, that explains clearly what you do and brings in enquiries. You see the prototype of the home page before you pay the deposit.",
       firstStep: "Prototype before the deposit",
       includesTitle: "What a business website includes",
       includes: [
         { title: "Up to 5 pages", text: "Usually Home, Services, About, Projects or Portfolio, and Contact." },
         { title: "A design made for your business", text: "Not a bought template. We start from the prototype you approved." },
-        { title: "WordPress written in code", text: "A theme of its own, with no Elementor or other page builder. Fewer plugins, fewer updates that can break something." },
+        { title: "Easy to edit", text: "You change text and photos yourself. The site has few plugins, so fewer things can break." },
         { title: "Built for phones first", text: "Pages are designed for the small screen first, where most visitors arrive." },
         { title: "Speed", text: "We aim for 90+ in PageSpeed on mobile and show you the measurement at launch." },
         { title: "Technical SEO basics", text: "Titles, descriptions, clean addresses, a sitemap, structured data and Search Console set up." },
@@ -503,7 +459,7 @@ export const serviceList: ServiceDefinition[] = [
         "Hosting and the domain are paid separately, in your name.",
       ],
       guide: "business-website-cost",
-      ...compareFor("en"),
+      ...madeForYou("en"),
       offersTitle: "Related services",
       offers: [
         { routeId: "redesign", title: "Website redesign", text: "Already have a site? We rebuild it and keep its content and rankings." },
@@ -516,13 +472,13 @@ export const serviceList: ServiceDefinition[] = [
       eyebrow: "Site de prezentare",
       h1: "Site de prezentare pe WordPress, de la 3.900 lei.",
       intro:
-        "Un site rapid, scris în cod, fără page builder, care explică clar ce faci și aduce cereri de ofertă. Vezi prototipul primei pagini înainte să plătești avansul.",
+        "Un site rapid, făcut special pentru firma ta, care explică clar ce faci și aduce cereri de ofertă. Vezi prototipul primei pagini înainte să plătești avansul.",
       firstStep: "Prototip înainte de avans",
       includesTitle: "Ce include un site de prezentare",
       includes: [
         { title: "Până la 5 pagini", text: "De obicei: Acasă, Servicii, Despre, Proiecte sau Portofoliu și Contact." },
         { title: "Design făcut pentru afacerea ta", text: "Nu un șablon cumpărat. Pornim de la prototipul aprobat de tine." },
-        { title: "WordPress scris în cod", text: "Temă proprie, fără Elementor sau alt page builder. Mai puține module, mai puține actualizări care pot strica ceva." },
+        { title: "Ușor de modificat", text: "Schimbi singur texte și poze. Site-ul are puține module, deci mai puține lucruri care se pot strica." },
         { title: "Gândit întâi pentru telefon", text: "Paginile sunt făcute întâi pentru ecranul mic, de unde vin cei mai mulți vizitatori." },
         { title: "Viteză", text: "Țintim peste 90 în PageSpeed pe mobil și îți arătăm măsurătoarea la lansare." },
         { title: "SEO tehnic de bază", text: "Titluri, descrieri, adrese curate, hartă a site-ului, date structurate și Search Console configurat." },
@@ -548,7 +504,7 @@ export const serviceList: ServiceDefinition[] = [
         "Găzduirea și domeniul se plătesc separat, pe numele tău.",
       ],
       guide: "business-website-cost",
-      ...compareFor("ro"),
+      ...madeForYou("ro"),
       offersTitle: "Servicii înrudite",
       offers: [
         { routeId: "redesign", title: "Redesign site", text: "Ai deja un site? Îl refacem și păstrăm conținutul și pozițiile din Google." },
@@ -566,13 +522,13 @@ export const serviceList: ServiceDefinition[] = [
       eyebrow: "Website redesign",
       h1: "A redesign for the website that no longer brings in clients.",
       intro:
-        "Does the site look dated, load slowly or feel hard to change? We rebuild it in code, with no page builder, and keep its content and Google rankings. You see a prototype of the new home page before the deposit.",
+        "Does the site look dated, load slowly or feel hard to change? We rebuild it from scratch and keep its content and Google rankings. You see a prototype of the new home page before the deposit.",
       firstStep: "Free check or a prototype",
       includesTitle: "What a redesign includes",
       includes: [
         { title: "A look at the current site", text: "What works, what doesn't, and which pages bring visits (from Analytics and Search Console, if you have them)." },
         { title: "A new design", text: "Built from the prototype you approve, with your logo and colours." },
-        { title: "Rebuilt in code", text: "A theme of its own, with no page builder. Plugins that are no longer needed come out." },
+        { title: "Rebuilt from scratch", text: "Made for your business, not a bought template. Plugins that are no longer needed come out." },
         { title: "Content moved across", text: "Text, images and posts move to the new design. Up to 5 pages are included." },
         { title: "Addresses and redirects", text: "Pages keep their URLs where possible; changed ones redirect (301) to the new page." },
         { title: "SEO carried over", text: "Titles, descriptions, structured data and the sitemap, then a Search Console check after launch." },
@@ -598,7 +554,7 @@ export const serviceList: ServiceDefinition[] = [
         "Extra languages.",
         "Moving to a new host or domain.",
       ],
-      ...compareFor("en"),
+      ...madeForYou("en"),
       offersTitle: "Related services",
       offers: [
         { routeId: "businessSite", title: "Business website", text: "Starting from scratch? A new site of up to 5 pages." },
@@ -613,13 +569,13 @@ export const serviceList: ServiceDefinition[] = [
       eyebrow: "Redesign site",
       h1: "Redesign pentru site-ul care nu mai aduce clienți.",
       intro:
-        "Site-ul arată vechi, se încarcă greu sau e greu de modificat? Îl refacem în cod, fără page builder, și păstrăm conținutul și pozițiile din Google. Vezi un prototip al noii prime pagini înainte de avans.",
+        "Site-ul arată vechi, se încarcă greu sau e greu de modificat? Îl refacem de la zero și păstrăm conținutul și pozițiile din Google. Vezi un prototip al noii prime pagini înainte de avans.",
       firstStep: "Verificare gratuită sau prototip",
       includesTitle: "Ce include un redesign",
       includes: [
         { title: "Analiza site-ului actual", text: "Ce funcționează, ce nu și ce pagini aduc vizite (din Analytics și Search Console, dacă le ai)." },
         { title: "Design nou", text: "Pornind de la prototipul aprobat de tine, cu logo-ul și culorile tale." },
-        { title: "Refăcut în cod", text: "Temă proprie, fără page builder. Scoatem modulele care nu mai sunt necesare." },
+        { title: "Refăcut de la zero", text: "Făcut pentru firma ta, nu un șablon cumpărat. Scoatem modulele care nu mai sunt necesare." },
         { title: "Conținutul mutat", text: "Textele, imaginile și articolele trec în noul design. Sunt incluse până la 5 pagini." },
         { title: "Adrese și redirecționări", text: "Paginile își păstrează adresele unde se poate; cele schimbate redirecționează (301) spre pagina nouă." },
         { title: "SEO păstrat", text: "Titluri, descrieri, date structurate și harta site-ului, apoi o verificare în Search Console după lansare." },
@@ -645,7 +601,7 @@ export const serviceList: ServiceDefinition[] = [
         "Limbi în plus.",
         "Mutarea pe altă găzduire sau alt domeniu.",
       ],
-      ...compareFor("ro"),
+      ...madeForYou("ro"),
       offersTitle: "Servicii înrudite",
       offers: [
         { routeId: "businessSite", title: "Creare site de prezentare", text: "Pornești de la zero? Un site nou, de până la 5 pagini." },
@@ -665,7 +621,7 @@ export const serviceList: ServiceDefinition[] = [
       eyebrow: "WooCommerce store",
       h1: "A WooCommerce online store, from 1,790 EUR.",
       intro:
-        "A fast store, written in code with no page builder, with online payments, shipping and the legal pages a shop needs. You see the prototype before you pay the deposit.",
+        "A fast store, made for your business, with online payments, shipping and the legal pages a shop needs. You see the prototype before you pay the deposit.",
       firstStep: "Prototype before the deposit",
       includesTitle: "What a WooCommerce store includes",
       includes: [
@@ -696,7 +652,7 @@ export const serviceList: ServiceDefinition[] = [
         "Product text and photography.",
         "Hosting and the domain are paid separately, in your name.",
       ],
-      ...compareFor("en"),
+      ...madeForYou("en"),
       offersTitle: "Related services",
       offers: [
         { routeId: "businessSite", title: "Business website", text: "No shop needed? A business site of up to 5 pages." },
@@ -709,7 +665,7 @@ export const serviceList: ServiceDefinition[] = [
       eyebrow: "Magazin online",
       h1: "Magazin online WooCommerce, de la 8.900 lei.",
       intro:
-        "Un magazin rapid, scris în cod, fără page builder, cu plăți online, curierat, facturare și paginile legale obligatorii. Vezi prototipul înainte să plătești avansul.",
+        "Un magazin rapid, făcut special pentru firma ta, cu plăți online, curierat, facturare și paginile legale obligatorii. Vezi prototipul înainte să plătești avansul.",
       firstStep: "Prototip înainte de avans",
       includesTitle: "Ce include un magazin online",
       includes: [
@@ -740,7 +696,7 @@ export const serviceList: ServiceDefinition[] = [
         "Texte și fotografii de produs.",
         "Găzduirea și domeniul se plătesc separat, pe numele tău.",
       ],
-      ...compareFor("ro"),
+      ...madeForYou("ro"),
       offersTitle: "Servicii înrudite",
       offers: [
         { routeId: "businessSite", title: "Creare site de prezentare", text: "Nu ai nevoie de magazin? Un site de până la 5 pagini." },

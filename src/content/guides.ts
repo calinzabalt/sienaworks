@@ -45,7 +45,7 @@ const guides: Guide[] = [
   {
     id: "business-website-cost",
     published: "2026-12-16",
-    updated: "2026-12-29",
+    updated: "2027-01-01",
     enquiry: "site",
     related: "businessSite",
     ro: {
@@ -78,8 +78,8 @@ const guides: Guide[] = [
           type: "ul",
           items: [
             "**Site construit singur pe o platformă online**, cu abonament. Costul de pornire e mic, dar plătești lunar cât timp site-ul există, iar site-ul rămâne legat de platformă.",
-            "**Temă gata făcută și page builder** (Elementor sau similar). Se face repede, așa că e de obicei varianta ieftină printre ofertele freelancerilor și ale agențiilor. Costul apare mai târziu: pagini mai grele, multe module de actualizat și un design pe care îl strici ușor când modifici ceva.",
-            "**Temă proprie, scrisă în cod.** Designul se face pentru afacerea ta, iar tema conține doar ce folosește site-ul. Costă mai mult la început decât o temă cumpărată, dar rămâne rapid și ieftin de întreținut. Așa lucrăm noi.",
+            "**Șablon cumpărat, adaptat pentru tine.** Se face repede, așa că e de obicei varianta ieftină printre ofertele freelancerilor și ale agențiilor. Costul apare mai târziu: pagini mai grele, multe module de actualizat și un design pe care îl strici ușor când modifici ceva.",
+            "**Site făcut special pentru firma ta.** Designul pornește de la afacerea ta, iar site-ul conține doar ce folosește. Costă mai mult la început decât un șablon cumpărat, dar rămâne rapid și ieftin de întreținut. Așa lucrăm noi.",
             "**Agenție cu echipă completă**: strategie, texte, fotografie, design și dezvoltare. Primești mai multe servicii într-un singur contract, iar prețul crește pe măsură.",
           ],
         },
@@ -146,7 +146,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "Un site scris în cod, cu puține module, ține jos costul mentenanței: sunt mai puține actualizări care pot strica ceva și mai puțin cod străin de urmărit. Diferențele, cu bune și rele, sunt în ghidul [WordPress fără page builder](/ro/ghiduri/wordpress-fara-page-builder).",
+          text: "Un site cu puține module ține jos costul mentenanței: sunt mai puține actualizări care pot strica ceva. Ce se poate strica și cum eviți asta găsești în ghidul [de ce se strică un site WordPress după actualizări](/ro/ghiduri/site-wordpress-stricat-dupa-actualizare).",
         },
         { type: "h2", id: "preturi-sienaworks", text: "Cât costă la Sienaworks" },
         {
@@ -157,7 +157,7 @@ const guides: Guide[] = [
           type: "table",
           head: ["Proiect", "Preț de pornire", "Ce primești"],
           rows: [
-            ["Site de prezentare", "de la {price:site}", "Până la 5 pagini, temă proprie scrisă în cod, SEO tehnic de bază, formular, analitică și predare."],
+            ["Site de prezentare", "de la {price:site}", "Până la 5 pagini, design făcut pentru firma ta, SEO tehnic de bază, formular, analitică și predare."],
             ["Redesign site", "de la {price:redesign}", "Design nou pentru un site existent, conținutul mutat, redirecționări și pozițiile din Google păstrate."],
             ["Magazin online WooCommerce", "de la {price:store}", "Plăți, livrare și paginile legale obligatorii, gata de vânzare."],
             ["Mentenanță WordPress", "de la {price:care}", "Actualizări, copii de siguranță și monitorizare."],
@@ -188,7 +188,7 @@ const guides: Guide[] = [
           type: "ul",
           items: [
             "Câte pagini intră în preț și cât costă o pagină în plus?",
-            "Site-ul folosește un page builder sau o temă scrisă pentru el?",
+            "Site-ul pornește de la un șablon cumpărat sau e făcut pentru firma mea?",
             "Pe numele cui sunt domeniul, găzduirea și contul de administrator?",
             "Ce scor PageSpeed pe mobil are site-ul la lansare și cum îl verific?",
             "Cine scrie textele și cine le plătește?",
@@ -243,8 +243,8 @@ const guides: Guide[] = [
           type: "ul",
           items: [
             "**A site you build yourself on an online platform**, by subscription. It is cheap to start, but you pay every month for as long as the site exists, and the site stays tied to the platform.",
-            "**A ready-made theme and a page builder** (Elementor or similar). It is quick to build, so it is usually the cheaper option among freelancers and agencies. The cost shows up later: heavier pages, many plugins to update and a layout that is easy to break when you edit something.",
-            "**A custom theme written in code.** The design is made for your business and the theme holds only what the site uses. It costs more up front than a bought theme, but it stays fast and cheap to look after. This is how we work.",
+            "**A bought template, adapted for you.** It is quick to build, so it is usually the cheaper option among freelancers and agencies. The cost shows up later: heavier pages, many plugins to update and a layout that is easy to break when you edit something.",
+            "**A site made for your business.** The design starts from what you do and the site holds only what it uses. It costs more up front than a bought template, but it stays fast and cheap to look after. This is how we work.",
             "**A full-service agency**: strategy, copywriting, photography, design and development. You get more services in one contract, and the price grows with them.",
           ],
         },
@@ -311,7 +311,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "A site written in code, with few plugins, keeps care costs down: there are fewer updates that can break something and less third-party code to keep an eye on. The trade-offs are in our guide to [WordPress without a page builder](/guides/wordpress-without-page-builder).",
+          text: "A site with few plugins keeps care costs down: there are fewer updates that can break something. What can break, and how to avoid it, is in our guide on [why a WordPress site breaks after updates](/guides/wordpress-site-broken-after-update).",
         },
         { type: "h2", id: "sienaworks-prices", text: "What it costs at Sienaworks" },
         {
@@ -322,7 +322,7 @@ const guides: Guide[] = [
           type: "table",
           head: ["Project", "Starting price", "What you get"],
           rows: [
-            ["Business website", "from {price:site}", "Up to 5 pages, a custom theme written in code, technical SEO basics, a form, analytics and handover."],
+            ["Business website", "from {price:site}", "Up to 5 pages, a design made for your business, technical SEO basics, a form, analytics and handover."],
             ["Website redesign", "from {price:redesign}", "A new design for an existing site, content moved across, redirects and Google rankings kept."],
             ["WooCommerce store", "from {price:store}", "Payments, shipping and the required legal pages, ready to sell."],
             ["WordPress care", "from {price:care}", "Updates, backups and monitoring."],
@@ -353,7 +353,7 @@ const guides: Guide[] = [
           type: "ul",
           items: [
             "How many pages are included, and what does an extra page cost?",
-            "Does the site use a page builder, or a theme written for it?",
+            "Does the site start from a bought template, or is it made for my business?",
             "Whose name are the domain, the hosting and the admin account in?",
             "What mobile PageSpeed score will the site have at launch, and how can I check it?",
             "Who writes the text, and who pays for it?",
@@ -382,7 +382,7 @@ const guides: Guide[] = [
   {
     id: "redesign-or-new-site",
     published: "2026-12-21",
-    updated: "2026-12-21",
+    updated: "2027-01-01",
     enquiry: "redesign",
     related: "redesign",
     ro: {
@@ -427,7 +427,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "Un redesign pornește de la un preț mai mare decât un site nou pentru că are mai multă muncă în spate: analizăm site-ul actual, mutăm conținutul, păstrăm adresele, pregătim redirecționările și măsurăm viteza înainte și după. Designul și codul se fac de la zero în ambele cazuri, cu o temă proprie, fără page builder.",
+          text: "Un redesign pornește de la un preț mai mare decât un site nou pentru că are mai multă muncă în spate: analizăm site-ul actual, mutăm conținutul, păstrăm adresele, pregătim redirecționările și măsurăm viteza înainte și după. Designul și paginile se fac de la zero în ambele cazuri.",
         },
         { type: "h2", id: "cand-ajunge-redesignul", text: "Semne că ai nevoie de un redesign" },
         {
@@ -435,7 +435,7 @@ const guides: Guide[] = [
           items: [
             "Site-ul primește vizite din Google, dar puțini vizitatori îți scriu sau te sună.",
             "Arată vechi pe telefon: text mic, butoane greu de apăsat, meniuri care nu se deschid bine.",
-            "Se încarcă greu, iar cauza e tema sau page builderul, nu un singur modul.",
+            "Se încarcă greu, iar cauza e felul în care a fost construit, nu un singur modul.",
             "Te temi să schimbi un text pentru că se strică așezarea paginii.",
             "Are zeci de module instalate, din care multe nu mai folosesc la nimic.",
             "Serviciile sunt aceleași, dar felul în care le prezinți nu mai seamănă cu firma de azi.",
@@ -458,7 +458,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "Atunci e mai simplu și mai ieftin să pornești curat. [Creare site de prezentare](route:businessSite) înseamnă până la 5 pagini, temă scrisă în cod, SEO tehnic de bază, formular și analitică, de la {price:site}. Dacă domeniul vechi are vechime, îl poți păstra chiar și cu un site complet nou. Dacă vrei să vinzi online, ai nevoie de un [magazin online WooCommerce](route:store), care e alt tip de proiect.",
+          text: "Atunci e mai simplu și mai ieftin să pornești curat. [Creare site de prezentare](route:businessSite) înseamnă până la 5 pagini, design făcut pentru firma ta, SEO tehnic de bază, formular și analitică, de la {price:site}. Dacă domeniul vechi are vechime, îl poți păstra chiar și cu un site complet nou. Dacă vrei să vinzi online, ai nevoie de un [magazin online WooCommerce](route:store), care e alt tip de proiect.",
         },
         { type: "h2", id: "cand-e-destula-o-reparatie", text: "Când nu ai nevoie de niciuna" },
         {
@@ -584,7 +584,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "A redesign starts at a higher price than a new site because there is more work behind it: we review the current site, move the content across, keep the addresses, set up redirects and measure speed before and after. The design and the code are made from scratch in both cases, as a custom theme with no page builder.",
+          text: "A redesign starts at a higher price than a new site because there is more work behind it: we review the current site, move the content across, keep the addresses, set up redirects and measure speed before and after. The design and the pages are made from scratch in both cases.",
         },
         { type: "h2", id: "when-a-redesign-is-enough", text: "Signs you need a redesign" },
         {
@@ -592,7 +592,7 @@ const guides: Guide[] = [
           items: [
             "The site gets visits from Google, but few visitors write or call.",
             "It looks dated on a phone: small text, buttons that are hard to tap, menus that don't open properly.",
-            "It loads slowly, and the cause is the theme or the page builder, not one plugin.",
+            "It loads slowly, and the cause is the way it was built, not one plugin.",
             "You're afraid to change a sentence because the page layout breaks.",
             "It has dozens of plugins installed, many of which no longer do anything.",
             "The services are the same, but the way you present them no longer looks like the company you are today.",
@@ -615,7 +615,7 @@ const guides: Guide[] = [
         },
         {
           type: "p",
-          text: "Then it is simpler and cheaper to start clean. Our [business website](route:businessSite) offer is up to 5 pages, a theme written in code, technical SEO basics, a form and analytics, from {price:site}. If the old domain has some age, you can keep it even with a completely new site. If you want to sell online, you need a [WooCommerce store](route:store), which is a different kind of project.",
+          text: "Then it is simpler and cheaper to start clean. Our [business website](route:businessSite) offer is up to 5 pages, a design made for your business, technical SEO basics, a form and analytics, from {price:site}. If the old domain has some age, you can keep it even with a completely new site. If you want to sell online, you need a [WooCommerce store](route:store), which is a different kind of project.",
         },
         { type: "h2", id: "when-a-fix-will-do", text: "When you need neither" },
         {
@@ -701,346 +701,258 @@ const guides: Guide[] = [
     },
   },
   {
-    id: "wordpress-without-page-builder",
-    published: "2026-12-29",
-    updated: "2026-12-29",
-    enquiry: "site",
-    related: "businessSite",
+    id: "wordpress-breaks-after-updates",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    enquiry: "fix",
+    related: "maintenance",
     ro: {
-      title: "WordPress fără page builder: ce câștigi și ce pierzi",
-      seoTitle: "WordPress fără page builder: ce câștigi, ce pierzi",
+      title: "De ce se strică un site WordPress după actualizări și cum eviți asta",
+      seoTitle: "Site WordPress stricat după actualizare: ce faci",
       seoDescription:
-        "Ce se schimbă la viteză, actualizări, costuri și editare când site-ul WordPress e scris în cod, fără Elementor. Și când un page builder e destul.",
+        "De ce se strică un site WordPress după o actualizare, ce faci dacă s-a întâmplat deja și cum actualizezi fără surprize. Pași simpli, fără termeni tehnici.",
       lead:
-        "Ce se schimbă la viteză, actualizări, costuri și editare când site-ul e scris în cod, când un page builder e o alegere bună și cum verifici pe ce e făcut site-ul tău.",
+        "Ai apăsat „Actualizează” și site-ul arată altfel, dă o eroare sau nu mai trimite mesaje. Iată de ce se întâmplă, ce faci acum și cum eviți să se repete.",
       blocks: [
         {
           type: "p",
-          text: "Dacă ai cerut oferte pentru un site WordPress, probabil ai auzit și „îl facem în Elementor”, și „îl scriem în cod”. Pentru vizitator, cele două pot arăta la fel în ziua lansării. Diferența se vede mai târziu: la viteza pe telefon, la actualizări, la prima modificare făcută de tine și la costurile de peste un an. Noi construim fără page builder, deci avem o preferință. De aceea găsești mai jos și ce pierzi, și situațiile în care un page builder e alegerea mai bună.",
+          text: "Un site WordPress e făcut din mai multe bucăți: WordPress, o temă (aspectul site-ului) și module (formularul, magazinul, galeria). Fiecare e făcută de altcineva și se actualizează separat. De cele mai multe ori totul merge bine. Când o bucată nu se mai potrivește cu celelalte, se strică o pagină, un formular sau tot site-ul.",
         },
         { type: "h2", id: "raspunsul-scurt", text: "Răspunsul scurt" },
         {
           type: "ul",
           items: [
-            "**Câștigi** pagini mai ușoare, mai puține module de actualizat, un design care nu se strică atunci când schimbi un text și niciun abonament pentru builder.",
-            "**Pierzi** libertatea de a muta singur orice element din pagină. Pentru o secțiune cu o așezare nouă ai nevoie de un programator.",
-            "**Merită** dacă site-ul îți aduce clienți și modifici mai ales texte, imagini și articole. **Nu merită** dacă vrei să construiești singur pagini noi în fiecare săptămână.",
+            "**De ce se strică:** două bucăți ale site-ului nu se mai potrivesc după ce una s-a schimbat.",
+            "**Ce faci acum:** nu mai actualiza nimic, notează ce vezi pe ecran și caută ultima copie de siguranță.",
+            "**Cum eviți:** faci o copie înainte, actualizezi pe rând și verifici paginile importante după fiecare pas.",
+            "**Ce nu ajută:** să nu mai actualizezi deloc. Versiunile vechi sunt mai ușor de spart.",
           ],
         },
-        { type: "h2", id: "ce-este-un-page-builder", text: "Ce este un page builder" },
+        { type: "h2", id: "de-ce-se-strica", text: "De ce se strică" },
         {
-          type: "p",
-          text: "Un page builder este un modul WordPress cu care așezi pagina vizual: tragi coloane, butoane și imagini cu mouse-ul, fără să scrii cod. Elementor, Divi și WPBakery sunt exemple cunoscute. Modulul ține minte așezarea și o transformă în pagină de fiecare dată când o cere cineva.",
+          type: "ul",
+          items: [
+            "**Două module nu se mai înțeleg.** Unul s-a schimbat, celălalt a rămas pe versiunea veche.",
+            "**Un modul nu mai e îngrijit de autorul lui.** Merge o vreme, apoi o versiune nouă de WordPress îl lasă în urmă.",
+            "**Cineva a modificat direct tema.** Actualizarea pune fișierele noi peste cele vechi, iar modificarea dispare.",
+            "**Serverul folosește o versiune veche de PHP**, limbajul în care e scris WordPress. WordPress [recomandă acum PHP 8.3 sau mai nou](https://wordpress.org/about/requirements/).",
+            "**Actualizarea s-a oprit la jumătate**, de exemplu pentru că s-a închis pagina sau serverul a răspuns prea greu.",
+          ],
         },
-        {
-          type: "p",
-          text: "La un site fără page builder, așezarea este scrisă direct în tema site-ului. Tu lucrezi în editorul obișnuit WordPress, cel care vine cu platforma, și schimbi conținutul: texte, imagini, articole. Site-ul rămâne WordPress în ambele cazuri, cu același panou de administrare.",
-        },
-        { type: "h2", id: "comparatie", text: "Cod sau page builder, pe scurt" },
+        { type: "h2", id: "ce-vezi", text: "Ce vezi pe ecran și ce înseamnă" },
         {
           type: "table",
-          head: ["Ce compari", "Temă scrisă în cod", "Page builder"],
+          head: ["Ce vezi", "Ce înseamnă de obicei și ce faci întâi"],
           rows: [
-            ["Viteză", "Pagina încarcă doar ce folosește", "Pagina încarcă și codul builderului și al extensiilor lui"],
-            ["Actualizări", "WordPress și câteva module", "În plus, builderul, versiunea lui Pro și extensiile"],
-            ["Editare", "Schimbi texte și imagini, așezarea e protejată", "Schimbi orice, inclusiv ce nu voiai"],
-            ["Pagini cu așezare nouă", "Le face un programator", "Le poți face singur"],
-            ["Costul la început", "Mai mare decât o temă cumpărată", "De obicei mai mic"],
-            ["Costul în timp", "Fără licență de builder", "De obicei licență anuală pentru Pro și extensii"],
-          ],
-        },
-        { type: "h2", id: "viteza", text: "Viteza: de unde vine diferența" },
-        {
-          type: "p",
-          text: "Un page builder trebuie să fie pregătit pentru orice pagină posibilă, așa că vine cu cod pentru multe elemente. O temă scrisă pentru site-ul tău conține doar elementele lui. Mai puțin cod înseamnă mai puțin de descărcat și de prelucrat, iar asta se simte mai ales pe telefon.",
-        },
-        {
-          type: "p",
-          text: "Builderele au progresat aici. Elementor, de exemplu, are o funcție care [încarcă doar funcțiile de care are nevoie pagina](https://elementor.com/help/optimized-assets-loading). Un site făcut cu grijă în Elementor poate fi mai rapid decât unul scris prost în cod. Doar că rezultatul bun cere reglaje și disciplină, iar fiecare extensie adăugată trage înapoi.",
-        },
-        {
-          type: "p",
-          text: "Nu te lua după promisiuni, nici după ale noastre. Google publică [pragurile pentru o experiență bună](https://web.dev/articles/vitals), iar orice site poate fi măsurat gratuit în PageSpeed Insights:",
-        },
-        {
-          type: "ul",
-          items: [
-            "**LCP** (când apare elementul principal din pagină): cel mult 2,5 secunde.",
-            "**INP** (cât de repede răspunde pagina la o atingere): cel mult 200 de milisecunde.",
-            "**CLS** (cât „sare” pagina în timp ce se încarcă): cel mult 0,1.",
+            ["Un mesaj despre o eroare critică", "Un modul sau tema nu mai pornește. Caută în e-mailul de administrator un mesaj de la WordPress."],
+            ["Un mesaj de mentenanță care nu mai dispare", "Actualizarea a rămas neterminată. Așteaptă câteva minute, apoi cere ajutor."],
+            ["Pagina e albă", "E o eroare care nu se afișează. Notează ultima actualizare făcută."],
+            ["Textele și pozele sunt amestecate", "Aspectul nu se mai încarcă bine. Deschide site-ul într-o fereastră privată și compară."],
+            ["Formularul spune „trimis”, dar nu primești nimic", "Mesajele nu mai pleacă de pe site. Trimite unul de test și verifică și în spam."],
+            ["Comanda nu se finalizează", "Plata sau livrarea nu mai comunică cu magazinul. Fă o comandă de test, ca un client."],
           ],
         },
         {
           type: "p",
-          text: "Dacă ai deja un site care nu ajunge la aceste valori, nu înseamnă automat că trebuie refăcut. Uneori cauza sunt imaginile sau găzduirea, iar o [optimizare de viteză WordPress](route:performance), de la {price:performance}, e destul.",
+          text: "Primele două mesaje sunt descrise și în [lista oficială de erori WordPress](https://developer.wordpress.org/advanced-administration/wordpress/common-errors/). La o eroare critică, WordPress [trimite un e-mail administratorului](https://make.wordpress.org/core/2019/04/16/fatal-error-recovery-mode-in-5-2/), cu un link special prin care poți intra în panou și poți opri modulul cu probleme.",
         },
-        { type: "h2", id: "actualizari", text: "Actualizări și securitate" },
-        {
-          type: "p",
-          text: "Fiecare modul instalat e cod scris de altcineva, pe care trebuie să-l ții la zi. Ghidul oficial WordPress recomandă [să actualizezi mereu modulele și să le ștergi pe cele nefolosite](https://developer.wordpress.org/advanced-administration/security/hardening/). Cu un page builder, lista crește: builderul, versiunea Pro și, de multe ori, extensii pentru formulare, galerii sau meniuri.",
-        },
-        {
-          type: "p",
-          text: "Problema nu e numărul în sine, ci legătura dintre ele. Dacă unul se actualizează și celălalt nu, o pagină se poate strica. O temă în cod nu te scapă de actualizări, pentru că WordPress și modulele rămase le cer în continuare. Lista e însă mai scurtă, iar un [plan de mentenanță WordPress](route:maintenance) are mai puține lucruri de verificat după fiecare actualizare.",
-        },
-        { type: "h2", id: "editare", text: "Cum modifici site-ul fără page builder" },
-        {
-          type: "p",
-          text: "Întrebarea firească e dacă mai poți schimba ceva singur. Da. La un site făcut de noi, împărțirea arată așa:",
-        },
-        {
-          type: "ul",
-          items: [
-            "**Faci singur:** schimbi texte și imagini și publici articole noi, din editorul obișnuit WordPress.",
-            "**Rămâne protejat:** structura paginilor. Când schimbi un titlu, nu se mută coloana de lângă el.",
-            "**Ne ceri nouă sau altui programator:** o secțiune cu o așezare nouă, un tip nou de pagină, o funcție în plus.",
-          ],
-        },
-        {
-          type: "p",
-          text: "Aici e și dezavantajul real. Dacă ai un om de marketing care face pagini de campanie de la zero, din mers, va simți lipsa builderului. Dacă actualizezi site-ul de câteva ori pe lună, probabil nu.",
-        },
-        { type: "h2", id: "costuri", text: "Costurile, la început și peste un an" },
-        {
-          type: "p",
-          text: "Un site pe o temă cumpărată, asamblat într-un page builder, se face mai repede și costă de obicei mai puțin la început. O temă scrisă în cod cere mai multă muncă. La noi, [un site de prezentare WordPress scris în cod](route:businessSite) pornește de la **{price:site}**, pentru până la 5 pagini.",
-        },
-        {
-          type: "p",
-          text: "După lansare, versiunile Pro ale builderelor se plătesc de regulă anual. Merită să știi ce se întâmplă dacă nu mai plătești. La Elementor Pro, [documentația oficială](https://elementor.com/help/what-happens-to-my-site-if-i-cancel-elementor-pro/) spune că nu mai poți actualiza versiunea Pro și că accesul la funcțiile ei poate fi limitat, iar partea gratuită merge mai departe. Tot acolo scrie că pot apărea probleme de compatibilitate dacă actualizezi doar versiunea gratuită.",
-        },
-        {
-          type: "p",
-          text: "Nu e un motiv să fugi de Elementor. E un cost de trecut în calcul de la început, lângă domeniu și găzduire. Pentru restul cheltuielilor, vezi ghidul [cât costă un site de prezentare](/ro/ghiduri/cat-costa-un-site-de-prezentare).",
-        },
-        { type: "h2", id: "cand-e-bun-un-page-builder", text: "Când un page builder e alegerea bună" },
-        {
-          type: "ul",
-          items: [
-            "Faci site-ul singur și nu vrei să înveți cod.",
-            "Testezi o idee și nu știi dacă site-ul va mai exista peste șase luni.",
-            "Ai în echipă pe cineva care construiește des pagini noi și știe să folosească builderul.",
-            "Ai deja un site în Elementor care se încarcă bine, e la zi și aduce clienți. Nu-l reface doar pentru că e în Elementor.",
-          ],
-        },
-        {
-          type: "p",
-          text: "Dacă vrei să continui să editezi cu un page builder, nu suntem firma potrivită pentru acel proiect și ți-o spunem de la început.",
-        },
-        { type: "h2", id: "cum-verifici", text: "Cum verifici pe ce e făcut site-ul tău" },
+        { type: "h2", id: "ce-faci-acum", text: "Ce faci dacă s-a stricat deja" },
         {
           type: "ol",
           items: [
-            "Intră în panoul WordPress, la Module. Caută Elementor, Divi, WPBakery sau alt nume cu „builder”. Atenție: unele, precum Divi, pot fi instalate ca temă, deci uită-te și la Aspect → Teme.",
-            "Deschide o pagină pentru editare. Un buton de tipul „Editează cu Elementor” spune tot.",
-            "Nu ai acces la panou? Deschide site-ul pe calculator, apasă Ctrl+U și caută cuvântul „elementor” în codul paginii.",
-            "Rulează prima pagină în PageSpeed Insights și uită-te la rezultatul pentru mobil, nu doar la cel pentru desktop.",
+            "**Oprește-te din actualizat.** Încă o actualizare poate ascunde cauza.",
+            "**Notează ce ai schimbat ultima dată** și la ce oră. De obicei, acolo e problema.",
+            "**Fă o poză la ecran** cu mesajul, exact cum apare.",
+            "**Dezactivează ultimul modul actualizat**, dacă poți intra în panou. Dacă site-ul revine, ai găsit cauza.",
+            "**Caută ultima copie de siguranță.** Multe firme de găzduire păstrează copii; întreabă din ce zi sunt.",
+            "**Ai grijă la magazine.** O copie de ieri nu conține comenzile de azi, așa că salvează-le înainte să o pui la loc.",
           ],
         },
-        { type: "h2", id: "trecerea-la-cod", text: "Cum treci de la Elementor la cod" },
         {
           type: "p",
-          text: "Textele și imaginile se pot muta. Așezarea făcută în builder nu se convertește curat, așa că paginile se refac în tema nouă. Practic, e un [redesign de site WordPress](route:redesign), de la {price:redesign}: lucrăm pe o copie, păstrăm adresele unde se poate și punem redirecționări unde se schimbă, ca să nu pierzi pozițiile din Google.",
+          text: "Nu șterge modulul doar ca să vezi ce se întâmplă: la unele, ștergerea elimină și datele lor. Dezactivarea ajunge pentru test. Dacă nu ai acces sau nu ești sigur, [o reparație WordPress](route:fix) pornește de la {price:fix} și confirmăm lucrarea cu tine înainte să schimbăm ceva.",
+        },
+        { type: "h2", id: "cum-actualizezi", text: "Cum actualizezi fără surprize" },
+        {
+          type: "ol",
+          items: [
+            "**Fă o copie de siguranță înainte**, cu tot cu baza de date. E și [recomandarea oficială WordPress](https://developer.wordpress.org/advanced-administration/security/backup/).",
+            "**Încearcă întâi pe o copie a site-ului**, dacă ai magazin sau multe cereri. Unele firme de găzduire o pot face din panou.",
+            "**Actualizează pe rând**, nu toate deodată. Dacă se strică ceva, știi de la ce.",
+            "**Verifică după fiecare pas:** prima pagină, formularul de contact și, la magazin, o comandă de test.",
+            "**Alege un moment liniștit**, nu vineri seara și nu în ziua unei campanii.",
+            "**Șterge modulele pe care nu le folosești.** Mai puține module înseamnă mai puține lucruri care se pot strica.",
+          ],
         },
         {
           type: "p",
-          text: "Nu ești sigur că merită? Ghidul [redesign sau site nou](/ro/ghiduri/redesign-sau-site-nou) te ajută să alegi, inclusiv varianta în care doar repari ce nu merge.",
+          text: "WordPress poate face o parte din actualizări și singur. Înainte să pornești opțiunea pentru module și teme, [ai nevoie de copii de siguranță regulate](https://wordpress.org/documentation/article/plugins-themes-auto-updates/), ca să te poți întoarce dacă ceva nu merge.",
         },
-        { type: "h2", id: "ce-intrebi", text: "Ce să întrebi înainte să semnezi" },
+        { type: "h2", id: "de-ce-sa-actualizezi", text: "De ce nu e o soluție să nu mai actualizezi" },
+        {
+          type: "p",
+          text: "Actualizările aduc și reparații de securitate. Când o problemă e reparată, ea devine publică, iar site-urile rămase pe versiunea veche sunt mai expuse. De aceea [ghidul oficial de securitate](https://developer.wordpress.org/advanced-administration/security/hardening/) îți cere să ții la zi WordPress și modulele și să ștergi ce nu folosești.",
+        },
+        {
+          type: "p",
+          text: "Cu cât aștepți mai mult, cu atât se schimbă mai multe lucruri deodată și e mai greu de găsit cauza. Câteva actualizări pe lună sunt mai ușor de verificat decât cele strânse într-un an.",
+        },
+        { type: "h2", id: "cand-merita-refacut", text: "Când se strică mereu" },
+        {
+          type: "p",
+          text: "Dacă site-ul se strică la aproape fiecare actualizare, problema e felul în care a fost construit: prea multe module, unele abandonate, sau o temă care nu mai primește versiuni noi. O reparație îl pornește din nou, dar nu schimbă cauza.",
+        },
+        {
+          type: "p",
+          text: "Atunci compară costul reparațiilor cu cel al unui [redesign](route:redesign), de la {price:redesign}. Ghidul [redesign sau site nou](/ro/ghiduri/redesign-sau-site-nou) te ajută să alegi, inclusiv varianta în care doar repari.",
+        },
+        { type: "h2", id: "cine-se-ocupa", text: "Cine se ocupă de actualizări" },
         {
           type: "ul",
           items: [
-            "Folosiți un page builder? Care, și de ce ar fi potrivit pentru site-ul meu?",
-            "Ce licențe se plătesc anual și pe numele cui sunt?",
-            "Câte module va avea site-ul la lansare și la ce folosește fiecare?",
-            "Ce pot modifica singur și pentru ce va trebui să vă chem?",
-            "Ce scor PageSpeed pe mobil va avea site-ul și mi-l arătați la lansare?",
-            "Poate prelua alt programator site-ul, dacă nu mai lucrăm împreună?",
+            "**Tu**, dacă ai timp în fiecare lună, o copie de siguranță care chiar merge și răbdare să verifici.",
+            "**Cineva plătit lunar**, dacă site-ul îți aduce clienți și nu vrei să afli de la ei că s-a stricat.",
           ],
         },
         {
           type: "p",
-          text: "Ultima întrebare contează mai ales la site-urile în cod. O temă proprie trebuie scrisă curat, după regulile WordPress, ca s-o poată continua și altcineva. Întreabă asta pe oricine îți face site-ul, inclusiv pe noi.",
+          text: "La noi, [mentenanța WordPress](route:maintenance) pornește de la {price:care}, cu actualizări, copii de siguranță și monitorizare. Oricui ai da site-ul în grijă, întreabă trei lucruri: unde se păstrează copiile, ce se verifică după o actualizare și cine repară dacă se strică ceva.",
         },
         { type: "h2", id: "urmatorul-pas", text: "Următorul pas" },
         {
           type: "p",
-          text: "Ai deja un site? [Verificarea gratuită a site-ului](route:healthCheck) îți spune în scris cum stă la viteză, actualizări și securitate, în 24–48 de ore lucrătoare. Vrei unul nou? Vezi [prețurile pentru creare site WordPress](route:pricing) sau scrie-ne ce face afacerea ta: primești prototipul primei pagini înainte să plătești ceva.",
+          text: "Site-ul merge, dar nu știi cât de la zi e? [Verificarea gratuită](route:healthCheck) îți spune în scris cum stă la viteză, actualizări și securitate, în 24–48 de ore lucrătoare. S-a stricat deja? Scrie-ne ce vezi pe ecran și când a început.",
         },
       ],
       cta: {
-        title: "Vrei un site WordPress fără page builder?",
-        text: "Spune-ne ce face afacerea și ce pagini îți trebuie. Primești prototipul primei pagini în 1–2 zile lucrătoare, înainte de orice plată.",
-        primary: "Cere un prototip",
+        title: "S-a stricat site-ul după o actualizare?",
+        text: "Spune-ne ce vezi pe ecran și când a început. Îți răspundem în scris, în 24–48 de ore lucrătoare.",
+        primary: "Spune-ne ce s-a stricat",
         secondary: "Verificare gratuită",
       },
     },
     en: {
-      title: "WordPress without a page builder: what you gain and lose",
-      seoTitle: "WordPress Without a Page Builder: Pros and Cons",
+      title: "Why a WordPress site breaks after updates, and how to avoid it",
+      seoTitle: "WordPress Site Broken After an Update: What to Do",
       seoDescription:
-        "What changes in speed, updates, cost and editing when a WordPress site is written in code, without Elementor. And when a page builder is enough.",
+        "Why a WordPress site breaks after an update, what to do if it has already happened and how to update without surprises. Simple steps, no jargon.",
       lead:
-        "What changes in speed, updates, cost and editing when a site is written in code, when a page builder is a good choice, and how to check what your own site is built with.",
+        "You clicked \"Update\" and now the site looks different, shows an error or no longer sends messages. Here is why it happens, what to do now and how to stop it happening again.",
       blocks: [
         {
           type: "p",
-          text: "If you've asked for quotes for a WordPress site, you have probably heard both \"we'll build it in Elementor\" and \"we'll write it in code\". To a visitor, the two can look the same on launch day. The difference shows later: in speed on a phone, in updates, in the first change you make yourself and in the costs a year on. We build without a page builder, so we have a preference. That is why this guide also covers what you lose, and when a page builder is the better choice.",
+          text: "A WordPress site is made of several pieces: WordPress, a theme (how the site looks) and plugins (the form, the shop, the gallery). Each is made by someone else and updates separately. Most of the time it all goes well. When one piece no longer fits the others, a page, a form or the whole site breaks.",
         },
         { type: "h2", id: "short-answer", text: "The short answer" },
         {
           type: "ul",
           items: [
-            "**You gain** lighter pages, fewer plugins to update, a design that doesn't break when you change a sentence, and no builder subscription.",
-            "**You lose** the freedom to move anything on the page yourself. A section with a new layout needs a developer.",
-            "**It's worth it** if the site brings you clients and you mostly change text, images and posts. **It isn't** if you want to build new pages yourself every week.",
+            "**Why it breaks:** two pieces of the site stop fitting together after one of them changes.",
+            "**What to do now:** stop updating, write down what you see on the screen and find the latest backup.",
+            "**How to avoid it:** make a backup first, update one thing at a time and check the important pages after each step.",
+            "**What doesn't help:** never updating at all. Old versions are easier to hack.",
           ],
         },
-        { type: "h2", id: "what-is-a-page-builder", text: "What a page builder is" },
+        { type: "h2", id: "why-it-breaks", text: "Why it breaks" },
         {
-          type: "p",
-          text: "A page builder is a WordPress plugin for laying out pages visually: you drag columns, buttons and images with the mouse, without writing code. Elementor, Divi and WPBakery are well-known examples. The plugin stores the layout and turns it into a page whenever someone asks for it.",
+          type: "ul",
+          items: [
+            "**Two plugins no longer get along.** One has changed, the other is still on its old version.",
+            "**A plugin is no longer looked after by its author.** It works for a while, then a new WordPress version leaves it behind.",
+            "**Someone edited the theme directly.** The update puts new files over the old ones, and the change disappears.",
+            "**The server runs an old version of PHP**, the language WordPress is written in. WordPress [now recommends PHP 8.3 or newer](https://wordpress.org/about/requirements/).",
+            "**The update stopped halfway**, for example because the page was closed or the server was too slow to respond.",
+          ],
         },
-        {
-          type: "p",
-          text: "On a site without a page builder, the layout is written directly into the site's theme. You work in the regular WordPress editor, the one that comes with the platform, and change the content: text, images, posts. It is still WordPress in both cases, with the same admin panel.",
-        },
-        { type: "h2", id: "comparison", text: "Code or page builder, side by side" },
+        { type: "h2", id: "what-you-see", text: "What you see and what it means" },
         {
           type: "table",
-          head: ["Compared", "Theme written in code", "Page builder"],
+          head: ["What you see", "What it usually means and what to do first"],
           rows: [
-            ["Speed", "The page loads only what it uses", "The page also loads the code of the builder and its add-ons"],
-            ["Updates", "WordPress and a few plugins", "Also the builder, its Pro version and the add-ons"],
-            ["Editing", "You change text and images, the layout is protected", "You can change anything, including what you didn't mean to"],
-            ["Pages with a new layout", "A developer makes them", "You can make them yourself"],
-            ["Cost up front", "Higher than a bought theme", "Usually lower"],
-            ["Cost over time", "No builder licence", "Usually a yearly licence for Pro and add-ons"],
-          ],
-        },
-        { type: "h2", id: "speed", text: "Speed: where the difference comes from" },
-        {
-          type: "p",
-          text: "A page builder has to be ready for any possible page, so it comes with code for many elements. A theme written for your site holds only the elements your site has. Less code means less to download and process, and you notice that most on a phone.",
-        },
-        {
-          type: "p",
-          text: "Builders have improved here. Elementor, for example, has a feature that [loads only the functions a page needs](https://elementor.com/help/optimized-assets-loading). A carefully made Elementor site can be faster than a badly coded one. But a good result takes tuning and discipline, and every add-on pulls the other way.",
-        },
-        {
-          type: "p",
-          text: "Don't go by promises, ours included. Google publishes [the thresholds for a good experience](https://web.dev/articles/vitals), and anyone can measure a site for free in PageSpeed Insights:",
-        },
-        {
-          type: "ul",
-          items: [
-            "**LCP** (when the main element of the page appears): 2.5 seconds or less.",
-            "**INP** (how quickly the page responds to a tap): 200 milliseconds or less.",
-            "**CLS** (how much the page jumps while loading): 0.1 or less.",
+            ["A message about a critical error", "A plugin or the theme no longer starts. Look for a WordPress message in the admin email inbox."],
+            ["\"Briefly unavailable\" that doesn't go away", "The update didn't finish. Wait a few minutes, then ask for help."],
+            ["A blank page", "There is an error that isn't shown. Write down the last update you made."],
+            ["Text and photos are jumbled", "The design isn't loading properly. Open the site in a private window and compare."],
+            ["The form says \"sent\", but nothing arrives", "The site no longer sends email. Send a test message and check spam too."],
+            ["Orders can't be completed", "Payment or shipping no longer talks to the shop. Place a test order, as a customer would."],
           ],
         },
         {
           type: "p",
-          text: "If your current site misses these values, that doesn't automatically mean it has to be rebuilt. Sometimes the cause is the images or the hosting, and [WordPress speed optimisation](route:performance), from {price:performance}, is enough.",
+          text: "The first two messages are also explained in the [official list of WordPress errors](https://developer.wordpress.org/advanced-administration/wordpress/common-errors/). After a critical error, WordPress [emails the administrator](https://make.wordpress.org/core/2019/04/16/fatal-error-recovery-mode-in-5-2/) a special link that lets you into the admin panel to switch off the plugin causing it.",
         },
-        { type: "h2", id: "updates", text: "Updates and security" },
-        {
-          type: "p",
-          text: "Every plugin you install is code written by someone else that has to be kept current. The official WordPress guide recommends [keeping plugins updated and deleting the ones you don't use](https://developer.wordpress.org/advanced-administration/security/hardening/). With a page builder the list grows: the builder, its Pro version and often add-ons for forms, galleries or menus.",
-        },
-        {
-          type: "p",
-          text: "The number itself isn't the problem; the links between them are. If one updates and another doesn't, a page can break. A theme in code doesn't free you from updates, because WordPress and the remaining plugins still need them. But the list is shorter, and a [WordPress care plan](route:maintenance) has fewer things to check after each update.",
-        },
-        { type: "h2", id: "editing", text: "How you edit a site without a page builder" },
-        {
-          type: "p",
-          text: "The natural question is whether you will be able to change anything yourself. Yes. On a site we build, the split looks like this:",
-        },
-        {
-          type: "ul",
-          items: [
-            "**You do it yourself:** change text and images and publish new posts, in the regular WordPress editor.",
-            "**Stays protected:** the structure of the pages. When you change a heading, the column next to it doesn't move.",
-            "**You ask us or another developer:** a section with a new layout, a new type of page, an extra feature.",
-          ],
-        },
-        {
-          type: "p",
-          text: "This is also the real drawback. If you have a marketing person who builds campaign pages from scratch as they go, they will miss the builder. If you update the site a few times a month, you probably won't.",
-        },
-        { type: "h2", id: "costs", text: "Costs, up front and a year later" },
-        {
-          type: "p",
-          text: "A site on a bought theme, put together in a page builder, is quicker to make and usually costs less up front. A theme written in code takes more work. With us, [a WordPress business website written in code](route:businessSite) starts at **{price:site}**, for up to 5 pages.",
-        },
-        {
-          type: "p",
-          text: "After launch, the Pro versions of page builders are usually paid yearly. It helps to know what happens if you stop paying. For Elementor Pro, the [official documentation](https://elementor.com/help/what-happens-to-my-site-if-i-cancel-elementor-pro/) says you can no longer update the Pro version and may have only limited access to its features, while the free part keeps working. It also says that updating only the free version can cause compatibility problems.",
-        },
-        {
-          type: "p",
-          text: "That's no reason to run from Elementor. It is a cost to plan for from the start, next to the domain and hosting. For the other expenses, see our guide on [how much a business website costs](/guides/business-website-cost).",
-        },
-        { type: "h2", id: "when-a-builder-is-right", text: "When a page builder is the right choice" },
-        {
-          type: "ul",
-          items: [
-            "You're building the site yourself and don't want to learn code.",
-            "You're testing an idea and don't know whether the site will still exist in six months.",
-            "Someone on your team often builds new pages and knows how to use the builder.",
-            "You already have an Elementor site that loads well, is up to date and brings in clients. Don't rebuild it just because it's in Elementor.",
-          ],
-        },
-        {
-          type: "p",
-          text: "If you want to keep editing with a page builder, we are not the right company for that project, and we'll say so from the start.",
-        },
-        { type: "h2", id: "how-to-check", text: "How to check what your site is built with" },
+        { type: "h2", id: "what-to-do-now", text: "What to do if it has already broken" },
         {
           type: "ol",
           items: [
-            "In the WordPress admin, open Plugins. Look for Elementor, Divi, WPBakery or another name with \"builder\" in it. Some, like Divi, can be installed as a theme, so check Appearance → Themes too.",
-            "Open a page for editing. A button like \"Edit with Elementor\" tells you everything.",
-            "No admin access? Open the site on a computer, press Ctrl+U and search the page code for the word \"elementor\".",
-            "Run the home page through PageSpeed Insights and look at the mobile result, not just the desktop one.",
+            "**Stop updating.** One more update can hide the cause.",
+            "**Write down what you changed last** and at what time. That is usually where the problem is.",
+            "**Take a screenshot** of the message, exactly as it appears.",
+            "**Deactivate the plugin you updated last**, if you can get into the admin panel. If the site comes back, you've found the cause.",
+            "**Find the latest backup.** Many hosting companies keep copies; ask which day they are from.",
+            "**Be careful with shops.** Yesterday's copy doesn't have today's orders, so save them before you restore it.",
           ],
         },
-        { type: "h2", id: "moving-to-code", text: "Moving from Elementor to code" },
         {
           type: "p",
-          text: "Text and images can be moved. A layout made in a builder doesn't convert cleanly, so the pages are rebuilt in the new theme. In practice it is a [WordPress website redesign](route:redesign), from {price:redesign}: we work on a copy, keep page addresses where possible and add redirects where they change, so you don't lose your Google rankings.",
+          text: "Don't delete the plugin just to see what happens: with some, deleting also removes their data. Deactivating is enough for a test. If you have no access or aren't sure, [a WordPress fix](route:fix) starts at {price:fix}, and we confirm the work with you before we change anything.",
+        },
+        { type: "h2", id: "how-to-update", text: "How to update without surprises" },
+        {
+          type: "ol",
+          items: [
+            "**Make a backup first**, including the database. It is also [what WordPress itself recommends](https://developer.wordpress.org/advanced-administration/security/backup/).",
+            "**Try it on a copy of the site first** if you have a shop or get many enquiries. Some hosting companies can make one from their panel.",
+            "**Update one thing at a time**, not everything at once. If something breaks, you know what did it.",
+            "**Check after each step:** the home page, the contact form and, for a shop, a test order.",
+            "**Pick a quiet moment**, not Friday evening and not the day of a campaign.",
+            "**Delete plugins you don't use.** Fewer plugins means fewer things that can break.",
+          ],
         },
         {
           type: "p",
-          text: "Not sure it's worth it? Our guide on [a website redesign or a new website](/guides/website-redesign-or-new-website) helps you choose, including the option of just fixing what doesn't work.",
+          text: "WordPress can also do some of the updates by itself. Before you switch that on for plugins and themes, [you need regular backups](https://wordpress.org/documentation/article/plugins-themes-auto-updates/), so you can go back if something goes wrong.",
         },
-        { type: "h2", id: "what-to-ask", text: "What to ask before you sign" },
+        { type: "h2", id: "why-update", text: "Why not updating isn't the answer" },
+        {
+          type: "p",
+          text: "Updates also bring security fixes. Once a problem is fixed it becomes public, and sites still on the old version are more exposed. That is why the [official security guide](https://developer.wordpress.org/advanced-administration/security/hardening/) tells you to keep WordPress and its plugins up to date and delete what you don't use.",
+        },
+        {
+          type: "p",
+          text: "The longer you wait, the more things change at once and the harder it is to find the cause. A few updates a month are easier to check than a year's worth together.",
+        },
+        { type: "h2", id: "when-to-rebuild", text: "When it keeps breaking" },
+        {
+          type: "p",
+          text: "If the site breaks at almost every update, the problem is the way it was built: too many plugins, some of them abandoned, or a theme that no longer gets new versions. A repair gets it going again, but doesn't change the cause.",
+        },
+        {
+          type: "p",
+          text: "At that point, compare the cost of repairs with a [redesign](route:redesign), from {price:redesign}. Our guide on [a website redesign or a new website](/guides/website-redesign-or-new-website) helps you choose, including the option of just fixing it.",
+        },
+        { type: "h2", id: "who-does-it", text: "Who looks after the updates" },
         {
           type: "ul",
           items: [
-            "Do you use a page builder? Which one, and why does it suit my site?",
-            "Which licences are paid yearly, and whose name are they in?",
-            "How many plugins will the site have at launch, and what is each one for?",
-            "What can I change myself, and what will I need you for?",
-            "What mobile PageSpeed score will the site have, and will you show it to me at launch?",
-            "Can another developer take the site over if we stop working together?",
+            "**You**, if you have time every month, a backup that really works and the patience to check.",
+            "**Someone you pay monthly**, if the site brings you clients and you don't want to hear from them that it broke.",
           ],
         },
         {
           type: "p",
-          text: "The last question matters most for sites written in code. A custom theme has to be written cleanly, following WordPress conventions, so someone else can carry on with it. Ask this of anyone who builds your site, us included.",
+          text: "With us, [WordPress care](route:maintenance) starts at {price:care}, with updates, backups and monitoring. Whoever you choose, ask three things: where the backups are kept, what gets checked after an update, and who fixes it if something breaks.",
         },
         { type: "h2", id: "next-step", text: "Next step" },
         {
           type: "p",
-          text: "Already have a site? The [free website health check](route:healthCheck) tells you in writing how it does on speed, updates and security, within 24–48 working hours. Want a new one? See our [WordPress website prices](route:pricing), or tell us what your business does: you get a prototype of the home page before you pay anything.",
+          text: "The site works, but you don't know how up to date it is? The [free website health check](route:healthCheck) tells you in writing how it does on speed, updates and security, within 24–48 working hours. Already broken? Tell us what you see on the screen and when it started.",
         },
       ],
       cta: {
-        title: "Want a WordPress site without a page builder?",
-        text: "Tell us what the business does and which pages you need. You get a prototype of the home page within 1–2 working days, before any payment.",
-        primary: "Ask for a prototype",
+        title: "Did an update break your website?",
+        text: "Tell us what you see on the screen and when it started. We reply in writing within 24–48 working hours.",
+        primary: "Tell us what broke",
         secondary: "Free health check",
       },
     },

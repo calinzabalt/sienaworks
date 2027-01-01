@@ -44,7 +44,7 @@ export function healthPageCopy(locale: Locale) {
         "Primești PDF-ul pe e-mail, în 24–48 de ore lucrătoare. Dacă știi deja problema, o poți descrie direct.",
       contactCta: "Contactează Sienaworks",
       redesignText:
-        "Site-ul e vechi și reparațiile nu mai ajung? Un redesign îl reface în cod, cu conținutul și pozițiile din Google păstrate.",
+        "Site-ul e vechi și reparațiile nu mai ajung? Un redesign îl reface de la zero, cu conținutul și pozițiile din Google păstrate.",
       redesignCta: "Vezi oferta de redesign",
     };
   }
@@ -91,7 +91,7 @@ export function healthPageCopy(locale: Locale) {
       "You receive the PDF by email within 24–48 working hours. If you already know the problem, describe it directly.",
     contactCta: "Contact Sienaworks",
     redesignText:
-      "Is the site dated and past repairing? A redesign rebuilds it in code and keeps its content and Google rankings.",
+      "Is the site dated and past repairing? A redesign rebuilds it from scratch and keeps its content and Google rankings.",
     redesignCta: "See the redesign offer",
   };
 }

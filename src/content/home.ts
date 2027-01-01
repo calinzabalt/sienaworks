@@ -151,13 +151,13 @@ const en: HomeCopy = {
     {
       routeId: "businessSite",
       title: "Business Website",
-      text: "A new WordPress site written in code, with no page builder. You see a prototype before you pay.",
+      text: "A new WordPress site made for your business, fast and easy to edit. You see a prototype before you pay.",
       cta: "See the business website offer",
     },
     {
       routeId: "redesign",
       title: "Website Redesign",
-      text: "A new design and clean code for an existing site, keeping its content and Google rankings.",
+      text: "A new design and faster pages for an existing site, keeping its content and Google rankings.",
       cta: "See the redesign offer",
     },
     {
@@ -348,13 +348,13 @@ const ro: HomeCopy = {
     {
       routeId: "businessSite",
       title: "Creare site de prezentare",
-      text: "Site nou pe WordPress, scris în cod, fără page builder. Vezi prototipul înainte să plătești.",
+      text: "Site nou pe WordPress, făcut special pentru firma ta, rapid și ușor de modificat. Vezi prototipul înainte să plătești.",
       cta: "Vezi oferta pentru site de prezentare",
     },
     {
       routeId: "redesign",
       title: "Redesign site",
-      text: "Design nou și cod curat pentru un site existent, cu conținutul și pozițiile din Google păstrate.",
+      text: "Design nou și pagini mai rapide pentru un site existent, cu conținutul și pozițiile din Google păstrate.",
       cta: "Vezi oferta de redesign",
     },
     {

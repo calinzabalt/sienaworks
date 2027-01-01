@@ -165,7 +165,7 @@ export const caseStudies: CaseStudy[] = [
           { value: "13", label: "custom page templates" },
           { value: "~19k", label: "lines of custom PHP, JS and CSS" },
           { value: "3+1", label: "exchange APIs live, one ready" },
-          { value: "0", label: "page builders: all hand-written" },
+          { value: "3", label: "trading tools built from scratch" },
         ],
         flow: {
           tag: "automatic access",
@@ -282,7 +282,7 @@ export const caseStudies: CaseStudy[] = [
           { value: "13", label: "template-uri de pagină proprii" },
           { value: "~19k", label: "linii de cod propriu, PHP, JS și CSS" },
           { value: "3+1", label: "API-uri de exchange live, unul pregătit" },
-          { value: "0", label: "page builder-e: totul scris de mână" },
+          { value: "3", label: "instrumente de trading construite de la zero" },
         ],
         flow: {
           tag: "acces automat",
