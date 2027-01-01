@@ -1329,6 +1329,13 @@ textarea.field {
   resize: vertical;
 }
 
+/* Under 16px, iPhones and iPads zoom the page in when a field is tapped. */
+@media (max-width: 760px), (pointer: coarse) {
+  .field {
+    font-size: 1rem;
+  }
+}
+
 .form-grid {
   display: grid;
   gap: 1rem;

@@ -140,7 +140,7 @@ export const caseStudies: CaseStudy[] = [
         periodLabel: "2022 – present",
         lead:
           "A membership platform for a Romanian crypto education community: a custom WordPress theme, paid subscriptions, automatic Discord access and exchange affiliate checks, all built from scratch.",
-        seoTitle: "WordPress Membership Platform for ABCrypto: Case Study",
+        seoTitle: "WordPress Membership Platform for ABCrypto",
         seoDescription:
           "WordPress membership platform for ABCrypto Romania: Stripe subscriptions, automatic Discord roles, exchange API checks and three custom trading tools.",
         specs: [
@@ -257,7 +257,7 @@ export const caseStudies: CaseStudy[] = [
         periodLabel: "2022 – prezent",
         lead:
           "O platformă de membership pentru o comunitate românească de educație crypto: temă WordPress proprie, abonamente plătite, acces automat pe Discord și verificarea afiliaților prin exchange-uri, construite de la zero.",
-        seoTitle: "Platformă WordPress cu abonamente: ABCrypto, studiu de caz",
+        seoTitle: "Platformă WordPress cu abonamente: ABCrypto",
         seoDescription:
           "Platformă WordPress pentru ABCrypto Romania: abonamente Stripe, roluri Discord automate, verificări prin API-uri de exchange și trei instrumente de trading.",
         specs: [
@@ -388,7 +388,7 @@ export const caseStudies: CaseStudy[] = [
         periodLabel: "2026",
         lead:
           "A lead-generation website for a solar panel and battery installer in western Romania: fast, ready for local search, and built so every visit has a short path to a quote request.",
-        seoTitle: "Lead-Generation Website for a Solar Installer: Case Study",
+        seoTitle: "Lead-Generation Website for a Solar Installer",
         seoDescription:
           "Next.js lead-generation site for a solar installer in western Romania: five quote forms on one API, consent-based tracking, local SEO, live in under 10 days.",
         specs: [
@@ -768,7 +768,7 @@ export const caseStudies: CaseStudy[] = [
         periodLabel: "2025 – 2026",
         lead:
           "Un SaaS pentru canalele de TikTok și YouTube Shorts fără prezentator: un text sau o idee scurtă devine un video vertical gata făcut, cu voce, clipuri stock sau imagini generate cu AI, subtitrări și muzică, apoi se publică automat.",
-        seoTitle: "Aplicație web SaaS video cu AI: SimpleVids, studiu de caz",
+        seoTitle: "Aplicație web SaaS video cu AI: SimpleVids",
         seoDescription:
           "SimpleVids, un SaaS video cu AI: textul devine un video vertical cu voce și subtitrări, publicat pe TikTok și YouTube. Construit cu Next.js și Stripe.",
         specs: [
